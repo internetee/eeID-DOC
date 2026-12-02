@@ -2540,7 +2540,7 @@ header. Fields with no value are left out of the body.
 | ----- | ------- |
 | `signer_signed` | The signature arrived and the signer's device is released. The container does not exist yet |
 | `signing_completed` | The container exists and validated. Collect it |
-| `signing_failed` | The round ended without a signature. `state` is `CANCELED` when the signer pressed **Cancel** on eeID's page and `FAILED` for anything else; `error_code` says why — `SID_USER_REFUSED` for a signer who refused on their phone, `SIGNATURE_VALIDATION_ERROR` for a container that did not validate, and so on |
+| `signing_failed` | The round ended without a signature. `state` is `CANCELED` when the signer pressed **Cancel** on eeID's page and `FAILED` for anything else; `error_code` says why — `SID_USER_REFUSED` for a signer who refused on their phone, `SIGNATURE_VALIDATION_ERROR` for a container that did not validate, `SIGNING_CERTIFICATE_REVOKED` for a signer whose signing certificate the OCSP check found revoked, and so on |
 
 Postbacks come from the hosted page. On the [headless path](#signing-without-the-hosted-page) a
 successful `sign` answers with the result itself and sends no `signer_signed` or
@@ -2548,10 +2548,12 @@ successful `sign` answers with the result itself and sends no `signer_signed` or
 
 **`signing_failed` is not always the last word.** A round that ended with `state` `FAILED` can be
 tried again on the same link — a technical failure, a timeout, a container that did not validate,
-and also a signer who refused on their phone: nothing was signed, so eeID keeps the document, the
-signer's confirmation of it and their place in the flow, and the result page offers them **Try
-signing again**. If they succeed, `signing_completed` follows and supersedes the failure. Handle
-postbacks so that the latest one wins rather than treating the first `signing_failed` as final.
+a signer who refused on their phone, and also a revoked certificate, which the signer can get past
+by choosing another method, since each method signs with its own certificate: nothing was signed,
+so eeID keeps the document, the signer's confirmation of it and their place in the flow, and the
+result page offers them **Try signing again**. If they succeed, `signing_completed` follows and
+supersedes the failure. Handle postbacks so that the latest one wins rather than treating the
+first `signing_failed` as final.
 
 When a link is spent — cancelled, or the session expired — you do not have to upload the document
 again to get another, as long as eeID still holds it ([Retention](#retention)). `POST /api/signing/sessions` with `signing_uuid` and nothing else starts a
