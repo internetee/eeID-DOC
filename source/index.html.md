@@ -2809,6 +2809,123 @@ not cosmetic:
 - check each file's hash and size against the manifests before inserting it. Nothing else
   guarantees that the bytes you are adding are the bytes that were signed.
 
+Until it is finished the container cannot be opened: DigiDoc4 reports that it cannot find the
+document inside it. eeID's result page offers no download in hash-only mode either, so if the
+signer should have a copy of the signed document, sending them the finished container is yours to do.
+
+> Finishing in Ruby (gems `rubyzip`, `nokogiri`)
+
+```ruby
+require 'zip'
+require 'nokogiri'
+require 'openssl'
+require 'base64'
+
+# files: { 'contract.pdf' => bytes, ... } -- every document that was signed, by file name
+def finish_hashcode_container(hashcode_asice, files)
+  entries = {}
+  Zip::File.open_buffer(StringIO.new(hashcode_asice)) do |zip|
+    zip.each { |e| entries[e.name] = e.get_input_stream.read if e.file? }
+  end
+
+  # 1. Check every file against BOTH manifests before adding it
+  { 'SHA256' => 'META-INF/hashcodes-sha256.xml', 'SHA512' => 'META-INF/hashcodes-sha512.xml' }.each do |alg, path|
+    declared = Nokogiri::XML(entries.fetch(path)).css('file-entry')
+    raise 'files do not match the manifest' unless declared.map { _1['full-path'] }.sort == files.keys.sort
+
+    declared.each do |entry|
+      bytes = files.fetch(entry['full-path'])
+      digest = Base64.strict_encode64(OpenSSL::Digest.new(alg).digest(bytes))
+      raise "#{alg} mismatch: #{entry['full-path']}" unless digest == entry['hash']
+      raise "size mismatch: #{entry['full-path']}" unless bytes.bytesize == entry['size'].to_i
+    end
+  end
+
+  # 2. Rebuild: mimetype first and stored, no ZIP64; drop the hashcode manifests; add the files
+  Zip.write_zip64_support = false
+  Zip::OutputStream.write_buffer(StringIO.new(+'')) do |out|
+    out.put_next_entry('mimetype', nil, nil, Zip::Entry::STORED)
+    out.write(entries.delete('mimetype'))
+    entries.each do |name, bytes|
+      next if name.start_with?('META-INF/hashcodes-')
+
+      out.put_next_entry(name)
+      out.write(bytes)
+    end
+    files.each do |name, bytes|
+      out.put_next_entry(name)
+      out.write(bytes)
+    end
+  end.string
+end
+
+asice = finish_hashcode_container(File.binread('contract-hashcode.asice'),
+                                  'contract.pdf' => File.binread('contract.pdf'))
+File.binwrite('contract.asice', asice)
+```
+
+> Finishing in PHP (extension `zip`)
+
+```php
+<?php
+// $files: ['contract.pdf' => bytes, ...] -- every document that was signed, by file name
+function finish_hashcode_container(string $hashcodeAsice, array $files): string
+{
+    $in = tempnam(sys_get_temp_dir(), 'hc');
+    file_put_contents($in, $hashcodeAsice);
+    $src = new ZipArchive();
+    if ($src->open($in) !== true) throw new RuntimeException('not a readable container');
+
+    // 1. Check every file against BOTH manifests before adding it
+    foreach (['sha256' => 'META-INF/hashcodes-sha256.xml', 'sha512' => 'META-INF/hashcodes-sha512.xml'] as $alg => $path) {
+        $xml = simplexml_load_string((string) $src->getFromName($path));
+        if ($xml === false) throw new RuntimeException("missing $path");
+        $declared = [];
+        foreach ($xml->{'file-entry'} as $entry) {
+            $name = (string) $entry['full-path'];
+            $declared[] = $name;
+            $bytes = $files[$name] ?? throw new RuntimeException("not provided: $name");
+            if (base64_encode(hash($alg, $bytes, true)) !== (string) $entry['hash']) throw new RuntimeException("$alg mismatch: $name");
+            if (strlen($bytes) !== (int) $entry['size']) throw new RuntimeException("size mismatch: $name");
+        }
+        $given = array_keys($files);
+        sort($declared);
+        sort($given);
+        if ($declared !== $given) throw new RuntimeException('files do not match the manifest');
+    }
+
+    // 2. Rebuild: mimetype first and stored; drop the hashcode manifests; add the files
+    $outPath = tempnam(sys_get_temp_dir(), 'asice');
+    $out = new ZipArchive();
+    $out->open($outPath, ZipArchive::OVERWRITE);
+    $out->addFromString('mimetype', (string) $src->getFromName('mimetype'));
+    $out->setCompressionName('mimetype', ZipArchive::CM_STORE);
+    for ($i = 0; $i < $src->numFiles; $i++) {
+        $name = $src->getNameIndex($i);
+        if ($name === 'mimetype' || str_starts_with($name, 'META-INF/hashcodes-')) continue;
+        $out->addFromString($name, (string) $src->getFromIndex($i));
+    }
+    foreach ($files as $name => $bytes) {
+        $out->addFromString($name, $bytes);
+    }
+    $out->close();
+    $src->close();
+
+    $asice = file_get_contents($outPath);
+    unlink($in);
+    unlink($outPath);
+    return $asice;
+}
+
+$asice = finish_hashcode_container(file_get_contents('contract-hashcode.asice'),
+                                   ['contract.pdf' => file_get_contents('contract.pdf')]);
+file_put_contents('contract.asice', $asice);
+```
+
+Both examples refuse to finish when a file is missing, extra, or does not match its SHA-256,
+SHA-512 or size, and both write `mimetype` first and stored. Validate the result with SiVa or
+open it in DigiDoc4 once before relying on your own version.
+
 ## Purging and erasing
 
 Two different requests, from two different people, and `DELETE` asks which one you mean.
