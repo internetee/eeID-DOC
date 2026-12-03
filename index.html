@@ -3888,6 +3888,121 @@ which is a bug you will find only when someone cannot open your document;</li>
 <li>check each file&#39;s hash and size against the manifests before inserting it. Nothing else
 guarantees that the bytes you are adding are the bytes that were signed.</li>
 </ul>
+
+<p>Until it is finished the container cannot be opened: DigiDoc4 reports that it cannot find the
+document inside it. eeID&#39;s result page offers no download in hash-only mode either, so if the
+signer should have a copy of the signed document, sending them the finished container is yours to do.</p>
+
+<blockquote>
+<p>Finishing in Ruby (gems <code>rubyzip</code>, <code>nokogiri</code>)</p>
+</blockquote>
+<div class="highlight"><pre class="highlight ruby tab-ruby"><code><span class="nb">require</span> <span class="s1">'zip'</span>
+<span class="nb">require</span> <span class="s1">'nokogiri'</span>
+<span class="nb">require</span> <span class="s1">'openssl'</span>
+<span class="nb">require</span> <span class="s1">'base64'</span>
+
+<span class="c1"># files: { 'contract.pdf' =&gt; bytes, ... } -- every document that was signed, by file name</span>
+<span class="k">def</span> <span class="nf">finish_hashcode_container</span><span class="p">(</span><span class="n">hashcode_asice</span><span class="p">,</span> <span class="n">files</span><span class="p">)</span>
+  <span class="n">entries</span> <span class="o">=</span> <span class="p">{}</span>
+  <span class="no">Zip</span><span class="o">::</span><span class="no">File</span><span class="p">.</span><span class="nf">open_buffer</span><span class="p">(</span><span class="no">StringIO</span><span class="p">.</span><span class="nf">new</span><span class="p">(</span><span class="n">hashcode_asice</span><span class="p">))</span> <span class="k">do</span> <span class="o">|</span><span class="n">zip</span><span class="o">|</span>
+    <span class="n">zip</span><span class="p">.</span><span class="nf">each</span> <span class="p">{</span> <span class="o">|</span><span class="n">e</span><span class="o">|</span> <span class="n">entries</span><span class="p">[</span><span class="n">e</span><span class="p">.</span><span class="nf">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">e</span><span class="p">.</span><span class="nf">get_input_stream</span><span class="p">.</span><span class="nf">read</span> <span class="k">if</span> <span class="n">e</span><span class="p">.</span><span class="nf">file?</span> <span class="p">}</span>
+  <span class="k">end</span>
+
+  <span class="c1"># 1. Check every file against BOTH manifests before adding it</span>
+  <span class="p">{</span> <span class="s1">'SHA256'</span> <span class="o">=&gt;</span> <span class="s1">'META-INF/hashcodes-sha256.xml'</span><span class="p">,</span> <span class="s1">'SHA512'</span> <span class="o">=&gt;</span> <span class="s1">'META-INF/hashcodes-sha512.xml'</span> <span class="p">}.</span><span class="nf">each</span> <span class="k">do</span> <span class="o">|</span><span class="n">alg</span><span class="p">,</span> <span class="n">path</span><span class="o">|</span>
+    <span class="n">declared</span> <span class="o">=</span> <span class="no">Nokogiri</span><span class="o">::</span><span class="no">XML</span><span class="p">(</span><span class="n">entries</span><span class="p">.</span><span class="nf">fetch</span><span class="p">(</span><span class="n">path</span><span class="p">)).</span><span class="nf">css</span><span class="p">(</span><span class="s1">'file-entry'</span><span class="p">)</span>
+    <span class="k">raise</span> <span class="s1">'files do not match the manifest'</span> <span class="k">unless</span> <span class="n">declared</span><span class="p">.</span><span class="nf">map</span> <span class="p">{</span> <span class="n">_1</span><span class="p">[</span><span class="s1">'full-path'</span><span class="p">]</span> <span class="p">}.</span><span class="nf">sort</span> <span class="o">==</span> <span class="n">files</span><span class="p">.</span><span class="nf">keys</span><span class="p">.</span><span class="nf">sort</span>
+
+    <span class="n">declared</span><span class="p">.</span><span class="nf">each</span> <span class="k">do</span> <span class="o">|</span><span class="n">entry</span><span class="o">|</span>
+      <span class="n">bytes</span> <span class="o">=</span> <span class="n">files</span><span class="p">.</span><span class="nf">fetch</span><span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="s1">'full-path'</span><span class="p">])</span>
+      <span class="n">digest</span> <span class="o">=</span> <span class="no">Base64</span><span class="p">.</span><span class="nf">strict_encode64</span><span class="p">(</span><span class="no">OpenSSL</span><span class="o">::</span><span class="no">Digest</span><span class="p">.</span><span class="nf">new</span><span class="p">(</span><span class="n">alg</span><span class="p">).</span><span class="nf">digest</span><span class="p">(</span><span class="n">bytes</span><span class="p">))</span>
+      <span class="k">raise</span> <span class="s2">"</span><span class="si">#{</span><span class="n">alg</span><span class="si">}</span><span class="s2"> mismatch: </span><span class="si">#{</span><span class="n">entry</span><span class="p">[</span><span class="s1">'full-path'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span> <span class="k">unless</span> <span class="n">digest</span> <span class="o">==</span> <span class="n">entry</span><span class="p">[</span><span class="s1">'hash'</span><span class="p">]</span>
+      <span class="k">raise</span> <span class="s2">"size mismatch: </span><span class="si">#{</span><span class="n">entry</span><span class="p">[</span><span class="s1">'full-path'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span> <span class="k">unless</span> <span class="n">bytes</span><span class="p">.</span><span class="nf">bytesize</span> <span class="o">==</span> <span class="n">entry</span><span class="p">[</span><span class="s1">'size'</span><span class="p">].</span><span class="nf">to_i</span>
+    <span class="k">end</span>
+  <span class="k">end</span>
+
+  <span class="c1"># 2. Rebuild: mimetype first and stored, no ZIP64; drop the hashcode manifests; add the files</span>
+  <span class="no">Zip</span><span class="p">.</span><span class="nf">write_zip64_support</span> <span class="o">=</span> <span class="kp">false</span>
+  <span class="no">Zip</span><span class="o">::</span><span class="no">OutputStream</span><span class="p">.</span><span class="nf">write_buffer</span><span class="p">(</span><span class="no">StringIO</span><span class="p">.</span><span class="nf">new</span><span class="p">(</span><span class="o">+</span><span class="s1">''</span><span class="p">))</span> <span class="k">do</span> <span class="o">|</span><span class="n">out</span><span class="o">|</span>
+    <span class="n">out</span><span class="p">.</span><span class="nf">put_next_entry</span><span class="p">(</span><span class="s1">'mimetype'</span><span class="p">,</span> <span class="kp">nil</span><span class="p">,</span> <span class="kp">nil</span><span class="p">,</span> <span class="no">Zip</span><span class="o">::</span><span class="no">Entry</span><span class="o">::</span><span class="no">STORED</span><span class="p">)</span>
+    <span class="n">out</span><span class="p">.</span><span class="nf">write</span><span class="p">(</span><span class="n">entries</span><span class="p">.</span><span class="nf">delete</span><span class="p">(</span><span class="s1">'mimetype'</span><span class="p">))</span>
+    <span class="n">entries</span><span class="p">.</span><span class="nf">each</span> <span class="k">do</span> <span class="o">|</span><span class="nb">name</span><span class="p">,</span> <span class="n">bytes</span><span class="o">|</span>
+      <span class="k">next</span> <span class="k">if</span> <span class="nb">name</span><span class="p">.</span><span class="nf">start_with?</span><span class="p">(</span><span class="s1">'META-INF/hashcodes-'</span><span class="p">)</span>
+
+      <span class="n">out</span><span class="p">.</span><span class="nf">put_next_entry</span><span class="p">(</span><span class="nb">name</span><span class="p">)</span>
+      <span class="n">out</span><span class="p">.</span><span class="nf">write</span><span class="p">(</span><span class="n">bytes</span><span class="p">)</span>
+    <span class="k">end</span>
+    <span class="n">files</span><span class="p">.</span><span class="nf">each</span> <span class="k">do</span> <span class="o">|</span><span class="nb">name</span><span class="p">,</span> <span class="n">bytes</span><span class="o">|</span>
+      <span class="n">out</span><span class="p">.</span><span class="nf">put_next_entry</span><span class="p">(</span><span class="nb">name</span><span class="p">)</span>
+      <span class="n">out</span><span class="p">.</span><span class="nf">write</span><span class="p">(</span><span class="n">bytes</span><span class="p">)</span>
+    <span class="k">end</span>
+  <span class="k">end</span><span class="p">.</span><span class="nf">string</span>
+<span class="k">end</span>
+
+<span class="n">asice</span> <span class="o">=</span> <span class="n">finish_hashcode_container</span><span class="p">(</span><span class="no">File</span><span class="p">.</span><span class="nf">binread</span><span class="p">(</span><span class="s1">'contract-hashcode.asice'</span><span class="p">),</span>
+                                  <span class="s1">'contract.pdf'</span> <span class="o">=&gt;</span> <span class="no">File</span><span class="p">.</span><span class="nf">binread</span><span class="p">(</span><span class="s1">'contract.pdf'</span><span class="p">))</span>
+<span class="no">File</span><span class="p">.</span><span class="nf">binwrite</span><span class="p">(</span><span class="s1">'contract.asice'</span><span class="p">,</span> <span class="n">asice</span><span class="p">)</span>
+</code></pre></div>
+<blockquote>
+<p>Finishing in PHP (extension <code>zip</code>)</p>
+</blockquote>
+<div class="highlight"><pre class="highlight php tab-php"><code><span class="cp">&lt;?php</span>
+<span class="c1">// $files: ['contract.pdf' =&gt; bytes, ...] -- every document that was signed, by file name</span>
+<span class="k">function</span> <span class="n">finish_hashcode_container</span><span class="p">(</span><span class="kt">string</span> <span class="nv">$hashcodeAsice</span><span class="p">,</span> <span class="kt">array</span> <span class="nv">$files</span><span class="p">):</span> <span class="kt">string</span>
+<span class="p">{</span>
+    <span class="nv">$in</span> <span class="o">=</span> <span class="nb">tempnam</span><span class="p">(</span><span class="nb">sys_get_temp_dir</span><span class="p">(),</span> <span class="s1">'hc'</span><span class="p">);</span>
+    <span class="nb">file_put_contents</span><span class="p">(</span><span class="nv">$in</span><span class="p">,</span> <span class="nv">$hashcodeAsice</span><span class="p">);</span>
+    <span class="nv">$src</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">ZipArchive</span><span class="p">();</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nv">$src</span><span class="o">-&gt;</span><span class="nf">open</span><span class="p">(</span><span class="nv">$in</span><span class="p">)</span> <span class="o">!==</span> <span class="kc">true</span><span class="p">)</span> <span class="k">throw</span> <span class="k">new</span> <span class="nc">RuntimeException</span><span class="p">(</span><span class="s1">'not a readable container'</span><span class="p">);</span>
+
+    <span class="c1">// 1. Check every file against BOTH manifests before adding it</span>
+    <span class="k">foreach</span> <span class="p">([</span><span class="s1">'sha256'</span> <span class="o">=&gt;</span> <span class="s1">'META-INF/hashcodes-sha256.xml'</span><span class="p">,</span> <span class="s1">'sha512'</span> <span class="o">=&gt;</span> <span class="s1">'META-INF/hashcodes-sha512.xml'</span><span class="p">]</span> <span class="k">as</span> <span class="nv">$alg</span> <span class="o">=&gt;</span> <span class="nv">$path</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nv">$xml</span> <span class="o">=</span> <span class="nb">simplexml_load_string</span><span class="p">((</span><span class="n">string</span><span class="p">)</span> <span class="nv">$src</span><span class="o">-&gt;</span><span class="nf">getFromName</span><span class="p">(</span><span class="nv">$path</span><span class="p">));</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$xml</span> <span class="o">===</span> <span class="kc">false</span><span class="p">)</span> <span class="k">throw</span> <span class="k">new</span> <span class="nc">RuntimeException</span><span class="p">(</span><span class="s2">"missing </span><span class="nv">$path</span><span class="s2">"</span><span class="p">);</span>
+        <span class="nv">$declared</span> <span class="o">=</span> <span class="p">[];</span>
+        <span class="k">foreach</span> <span class="p">(</span><span class="nv">$xml</span><span class="o">-&gt;</span><span class="p">{</span><span class="s1">'file-entry'</span><span class="p">}</span> <span class="k">as</span> <span class="nv">$entry</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nv">$name</span> <span class="o">=</span> <span class="p">(</span><span class="n">string</span><span class="p">)</span> <span class="nv">$entry</span><span class="p">[</span><span class="s1">'full-path'</span><span class="p">];</span>
+            <span class="nv">$declared</span><span class="p">[]</span> <span class="o">=</span> <span class="nv">$name</span><span class="p">;</span>
+            <span class="nv">$bytes</span> <span class="o">=</span> <span class="nv">$files</span><span class="p">[</span><span class="nv">$name</span><span class="p">]</span> <span class="o">??</span> <span class="k">throw</span> <span class="k">new</span> <span class="nc">RuntimeException</span><span class="p">(</span><span class="s2">"not provided: </span><span class="nv">$name</span><span class="s2">"</span><span class="p">);</span>
+            <span class="k">if</span> <span class="p">(</span><span class="nb">base64_encode</span><span class="p">(</span><span class="nb">hash</span><span class="p">(</span><span class="nv">$alg</span><span class="p">,</span> <span class="nv">$bytes</span><span class="p">,</span> <span class="kc">true</span><span class="p">))</span> <span class="o">!==</span> <span class="p">(</span><span class="n">string</span><span class="p">)</span> <span class="nv">$entry</span><span class="p">[</span><span class="s1">'hash'</span><span class="p">])</span> <span class="k">throw</span> <span class="k">new</span> <span class="nc">RuntimeException</span><span class="p">(</span><span class="s2">"</span><span class="nv">$alg</span><span class="s2"> mismatch: </span><span class="nv">$name</span><span class="s2">"</span><span class="p">);</span>
+            <span class="k">if</span> <span class="p">(</span><span class="nb">strlen</span><span class="p">(</span><span class="nv">$bytes</span><span class="p">)</span> <span class="o">!==</span> <span class="p">(</span><span class="n">int</span><span class="p">)</span> <span class="nv">$entry</span><span class="p">[</span><span class="s1">'size'</span><span class="p">])</span> <span class="k">throw</span> <span class="k">new</span> <span class="nc">RuntimeException</span><span class="p">(</span><span class="s2">"size mismatch: </span><span class="nv">$name</span><span class="s2">"</span><span class="p">);</span>
+        <span class="p">}</span>
+        <span class="nv">$given</span> <span class="o">=</span> <span class="nb">array_keys</span><span class="p">(</span><span class="nv">$files</span><span class="p">);</span>
+        <span class="nb">sort</span><span class="p">(</span><span class="nv">$declared</span><span class="p">);</span>
+        <span class="nb">sort</span><span class="p">(</span><span class="nv">$given</span><span class="p">);</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$declared</span> <span class="o">!==</span> <span class="nv">$given</span><span class="p">)</span> <span class="k">throw</span> <span class="k">new</span> <span class="nc">RuntimeException</span><span class="p">(</span><span class="s1">'files do not match the manifest'</span><span class="p">);</span>
+    <span class="p">}</span>
+
+    <span class="c1">// 2. Rebuild: mimetype first and stored; drop the hashcode manifests; add the files</span>
+    <span class="nv">$outPath</span> <span class="o">=</span> <span class="nb">tempnam</span><span class="p">(</span><span class="nb">sys_get_temp_dir</span><span class="p">(),</span> <span class="s1">'asice'</span><span class="p">);</span>
+    <span class="nv">$out</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">ZipArchive</span><span class="p">();</span>
+    <span class="nv">$out</span><span class="o">-&gt;</span><span class="nf">open</span><span class="p">(</span><span class="nv">$outPath</span><span class="p">,</span> <span class="nc">ZipArchive</span><span class="o">::</span><span class="no">OVERWRITE</span><span class="p">);</span>
+    <span class="nv">$out</span><span class="o">-&gt;</span><span class="nf">addFromString</span><span class="p">(</span><span class="s1">'mimetype'</span><span class="p">,</span> <span class="p">(</span><span class="n">string</span><span class="p">)</span> <span class="nv">$src</span><span class="o">-&gt;</span><span class="nf">getFromName</span><span class="p">(</span><span class="s1">'mimetype'</span><span class="p">));</span>
+    <span class="nv">$out</span><span class="o">-&gt;</span><span class="nf">setCompressionName</span><span class="p">(</span><span class="s1">'mimetype'</span><span class="p">,</span> <span class="nc">ZipArchive</span><span class="o">::</span><span class="no">CM_STORE</span><span class="p">);</span>
+    <span class="k">for</span> <span class="p">(</span><span class="nv">$i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="nv">$i</span> <span class="o">&lt;</span> <span class="nv">$src</span><span class="o">-&gt;</span><span class="n">numFiles</span><span class="p">;</span> <span class="nv">$i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nv">$name</span> <span class="o">=</span> <span class="nv">$src</span><span class="o">-&gt;</span><span class="nf">getNameIndex</span><span class="p">(</span><span class="nv">$i</span><span class="p">);</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$name</span> <span class="o">===</span> <span class="s1">'mimetype'</span> <span class="o">||</span> <span class="nf">str_starts_with</span><span class="p">(</span><span class="nv">$name</span><span class="p">,</span> <span class="s1">'META-INF/hashcodes-'</span><span class="p">))</span> <span class="k">continue</span><span class="p">;</span>
+        <span class="nv">$out</span><span class="o">-&gt;</span><span class="nf">addFromString</span><span class="p">(</span><span class="nv">$name</span><span class="p">,</span> <span class="p">(</span><span class="n">string</span><span class="p">)</span> <span class="nv">$src</span><span class="o">-&gt;</span><span class="nf">getFromIndex</span><span class="p">(</span><span class="nv">$i</span><span class="p">));</span>
+    <span class="p">}</span>
+    <span class="k">foreach</span> <span class="p">(</span><span class="nv">$files</span> <span class="k">as</span> <span class="nv">$name</span> <span class="o">=&gt;</span> <span class="nv">$bytes</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nv">$out</span><span class="o">-&gt;</span><span class="nf">addFromString</span><span class="p">(</span><span class="nv">$name</span><span class="p">,</span> <span class="nv">$bytes</span><span class="p">);</span>
+    <span class="p">}</span>
+    <span class="nv">$out</span><span class="o">-&gt;</span><span class="nf">close</span><span class="p">();</span>
+    <span class="nv">$src</span><span class="o">-&gt;</span><span class="nf">close</span><span class="p">();</span>
+
+    <span class="nv">$asice</span> <span class="o">=</span> <span class="nb">file_get_contents</span><span class="p">(</span><span class="nv">$outPath</span><span class="p">);</span>
+    <span class="nb">unlink</span><span class="p">(</span><span class="nv">$in</span><span class="p">);</span>
+    <span class="nb">unlink</span><span class="p">(</span><span class="nv">$outPath</span><span class="p">);</span>
+    <span class="k">return</span> <span class="nv">$asice</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="nv">$asice</span> <span class="o">=</span> <span class="nf">finish_hashcode_container</span><span class="p">(</span><span class="nb">file_get_contents</span><span class="p">(</span><span class="s1">'contract-hashcode.asice'</span><span class="p">),</span>
+                                   <span class="p">[</span><span class="s1">'contract.pdf'</span> <span class="o">=&gt;</span> <span class="nb">file_get_contents</span><span class="p">(</span><span class="s1">'contract.pdf'</span><span class="p">)]);</span>
+<span class="nb">file_put_contents</span><span class="p">(</span><span class="s1">'contract.asice'</span><span class="p">,</span> <span class="nv">$asice</span><span class="p">);</span>
+</code></pre></div>
+<p>Both examples refuse to finish when a file is missing, extra, or does not match its SHA-256,
+SHA-512 or size, and both write <code>mimetype</code> first and stored. Validate the result with SiVa or
+open it in DigiDoc4 once before relying on your own version.</p>
 <h2 id='purging-and-erasing'>Purging and erasing</h2>
 <p>Two different requests, from two different people, and <code>DELETE</code> asks which one you mean.</p>
 
