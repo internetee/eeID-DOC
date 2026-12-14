@@ -197,8 +197,8 @@ You can create a new service on your personal account or any organization where 
 * **Authentication methods** - choose the authentication methods you wish to support. You can select one or more methods based on your preferred country.
 * **Consent screen** (`Authentication`) - configure it to skip the "consent screen", which is the screen where the user must explicitly agree to giving the service access to their data and allow perform operations on their behalf.
 * **Choose logo** (`Authentication`) - upload a logo for your service.
-* **Age restriction** (`Authentication`, optional) - enable age restriction and set a minimum age for your service. When enabled, eeID checks the authenticated user's date of birth (if present) against the configured minimum age before finalizing consent. If the requirement is not met, the authorization is rejected and the client application receives an `access_denied` error.
-  **NB!** Latvian eParaksts and SmartID authentication methods do not provide birthdate at the moment. Age restriction cannot be enforced for users authenticating with these methods, as the required birthdate information will not be available.
+* **Age restriction** (`Authentication`, optional) - enable age restriction and set a minimum age for your service. When enabled, eeID checks the authenticated user's date of birth against the configured minimum age before finalizing consent. If the requirement is not met, the authorization is rejected and the client application receives an `access_denied` error.
+  **NB!** The date of birth is not available for every authentication method: Latvian eParaksts, ID cards other than Estonian and Belgian ones, and Smart-ID users with a new-format Latvian personal code (starting with 32) whose certificate does not contain the date of birth. When age restriction is enabled, eeID cannot verify the age of these users and rejects their authentication with an `access_denied` error. If your service must accept them, leave age restriction disabled and check the age in your application.
 * **Submission** - review all the details entered in the form, and if everything is correct, click on `SUBMIT FOR APPROVAL` to submit your service.
 
 Once you submit the form, it will be reviewed by the service administrators
@@ -425,7 +425,7 @@ The+requested+scope+is+invalid%2C+unknown%2C+or+malformed.+The+OAuth+2.0+Client+
 &state=0b60fe50138f8fdd56afd2a6ab7a40f9
 ```
 <br>
-If the service has age restriction enabled and the authenticated user does not meet the configured minimum age, eeID returns an authorization error:
+If the service has age restriction enabled and the authenticated user does not meet the configured minimum age, eeID returns an authorization error. The same error, with `error_description=Date+of+birth+is+missing.`, is returned when the user's date of birth is not available:
 
 ```shell
 GET https://eservice.institution.ee/callback?error=access_denied&error_description=
@@ -535,7 +535,7 @@ The following claims are presented in the identity token:
 | `nbf` | `1530295852` - validity start time of the certificate (in Unix epoch format)
 | `sub` | The identifier of the authenticated user (personal identification code or eIDAS identifier) with the prefix of the country code of the citizen (country codes based on [the ISO 3166-1 alpha-2 standard](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2#:~:text=ISO%203166%2D1%20alpha%2D2%20codes%20are%20two%2Dletter,special%20areas%20of%20geographical%20interest.)).
 | `profile_attributes` | The data of the authenticated user, including the eIDAS attributes
-| `profile_attributes.date_of_birth` | `2000-01-01` - the date of birth of the authenticated user in the ISO_8601 format.
+| `profile_attributes.date_of_birth` | `2000-01-01` - the date of birth of the authenticated user in the ISO_8601 format. Omitted when the authentication method does not provide it (see the note under *Age restriction* in [Creating a new service](#creating-a-new-service)).
 | `profile_attributes.given_name` | The first name of the authenticated user
 | `profile_attributes.family_name` | The surname of the authenticated user
 | `amr` | The authentication method used for user authentication. Example values: `mID` - Mobile-ID, `idcard` - Estonian ID card, `eIDAS` - cross-border, `smartid` - Smart-ID
@@ -592,7 +592,7 @@ The claims included in the response are issued based on the identity token.
 | `sub` | The identifier of the authenticated user (personal identification code or eIDAS identifier) with the prefix of the country code of the citizen (country codes based on [the ISO 3166-1 alpha-2 standard](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2#:~:text=ISO%203166%2D1%20alpha%2D2%20codes%20are%20two%2Dletter,special%20areas%20of%20geographical%20interest.))
 | `authentication_type` | The authentication method used for user authentication. Example values: `MOBILE_ID` - Mobile-ID, `ID_CARD` - Estonian ID card, `SMART_ID` - Smart-ID, `WEBAUTHN` - Fido Webauthn
 | `acr` | `high` - level of authentication based on the eIDAS LoA (level of assurance). Possible values: `low`, `substantial`, `high`
-| `date_of_birth` | The date of birth of the authenticated user in the ISO_8601 format
+| `date_of_birth` | The date of birth of the authenticated user in the ISO_8601 format. Omitted when the authentication method does not provide it
 | `expiration_time` | The expiration time of the user information in seconds since the Unix epoch (UTC). Provided if available. This value is typically determined by the validity period of the user's identity document or authentication certificate
 | `given_name` | The first name of the authenticated user
 | `family_name` | The surname of the authenticated user
