@@ -705,8 +705,8 @@ Every person who uses eeID signs in to a user account. Your user account is your
 <li><strong>Authentication methods</strong> - choose the authentication methods you wish to support. You can select one or more methods based on your preferred country.</li>
 <li><strong>Consent screen</strong> (<code>Authentication</code>) - configure it to skip the &quot;consent screen&quot;, which is the screen where the user must explicitly agree to giving the service access to their data and allow perform operations on their behalf.</li>
 <li><strong>Choose logo</strong> (<code>Authentication</code>) - upload a logo for your service.</li>
-<li><strong>Age restriction</strong> (<code>Authentication</code>, optional) - enable age restriction and set a minimum age for your service. When enabled, eeID checks the authenticated user&#39;s date of birth (if present) against the configured minimum age before finalizing consent. If the requirement is not met, the authorization is rejected and the client application receives an <code>access_denied</code> error.
-<strong>NB!</strong> Latvian eParaksts and SmartID authentication methods do not provide birthdate at the moment. Age restriction cannot be enforced for users authenticating with these methods, as the required birthdate information will not be available.</li>
+<li><strong>Age restriction</strong> (<code>Authentication</code>, optional) - enable age restriction and set a minimum age for your service. When enabled, eeID checks the authenticated user&#39;s date of birth against the configured minimum age before finalizing consent. If the requirement is not met, the authorization is rejected and the client application receives an <code>access_denied</code> error.
+<strong>NB!</strong> The date of birth is not available for every authentication method: Latvian eParaksts, ID cards other than Estonian and Belgian ones, and Smart-ID users with a new-format Latvian personal code (starting with 32) whose certificate does not contain the date of birth. When age restriction is enabled, eeID cannot verify the age of these users and rejects their authentication with an <code>access_denied</code> error. If your service must accept them, leave age restriction disabled and check the age in your application.</li>
 <li><strong>Submission</strong> - review all the details entered in the form, and if everything is correct, click on <code>SUBMIT FOR APPROVAL</code> to submit your service.</li>
 </ul>
 
@@ -926,7 +926,7 @@ The+requested+scope+is+invalid%2C+unknown%2C+or+malformed.+The+OAuth+2.0+Client+
 &amp;state<span class="o">=</span>0b60fe50138f8fdd56afd2a6ab7a40f9
 </code></pre></div>
 <p><br>
-If the service has age restriction enabled and the authenticated user does not meet the configured minimum age, eeID returns an authorization error:</p>
+If the service has age restriction enabled and the authenticated user does not meet the configured minimum age, eeID returns an authorization error. The same error, with <code>error_description=Date+of+birth+is+missing.</code>, is returned when the user&#39;s date of birth is not available:</p>
 <div class="highlight"><pre class="highlight shell tab-shell"><code>GET https://eservice.institution.ee/callback?error<span class="o">=</span>access_denied&amp;error_description<span class="o">=</span>
 User+must+be+at+least+18+years+old.
 &amp;state<span class="o">=</span>0b60fe50138f8fdd56afd2a6ab7a40f9
@@ -1088,7 +1088,7 @@ The following claims are presented in the identity token:</p>
 </tr>
 <tr>
 <td><code>profile_attributes.date_of_birth</code></td>
-<td><code>2000-01-01</code> - the date of birth of the authenticated user in the ISO_8601 format.</td>
+<td><code>2000-01-01</code> - the date of birth of the authenticated user in the ISO_8601 format. Omitted when the authentication method does not provide it (see the note under <em>Age restriction</em> in <a href="#creating-a-new-service">Creating a new service</a>).</td>
 </tr>
 <tr>
 <td><code>profile_attributes.given_name</code></td>
@@ -1190,7 +1190,7 @@ The claims included in the response are issued based on the identity token.</p>
 </tr>
 <tr>
 <td><code>date_of_birth</code></td>
-<td>The date of birth of the authenticated user in the ISO_8601 format</td>
+<td>The date of birth of the authenticated user in the ISO_8601 format. Omitted when the authentication method does not provide it</td>
 </tr>
 <tr>
 <td><code>expiration_time</code></td>
