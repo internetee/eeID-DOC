@@ -3444,9 +3444,11 @@ outside its extraction directory is not something eeID will sign for you. Each d
 signing needs its own name, and an empty document — or a <code>byte_size</code> of 0 — is refused.</p>
 
 <p><strong>Not every file type is accepted</strong> when you send <code>content</code>. eeID takes PDF, Word and Excel
-(<code>.docx</code>, <code>.xlsx</code>, <code>.doc</code>, <code>.xls</code>), OpenDocument text and spreadsheets, plain text, CSV, and
-JPEG, PNG and TIFF images. Anything else is refused with <code>422</code>, and the response names the
-document. <code>mime_type</code> is optional — eeID works it out from the bytes and the filename when you
+(<code>.docx</code>, <code>.xlsx</code>, <code>.doc</code>, <code>.xls</code>), OpenDocument text and spreadsheets, plain text, CSV, XML
+(<code>application/xml</code> or <code>text/xml</code>), and JPEG, PNG and TIFF images. Anything else is refused
+with <code>422</code>, and the response names the document — including XML-based formats such as SVG or
+XHTML, which a browser would render rather than show. Like every file that is not a PDF, an
+XML document is offered to the signer as a download, not displayed on the signing page. <code>mime_type</code> is optional — eeID works it out from the bytes and the filename when you
 leave it out — but what you declare is what the container&#39;s manifest will say.</p>
 <h3 id='adding-a-signature-to-a-signed-container'>Adding a signature to a signed container</h3>
 <blockquote>
