@@ -3,14 +3,14 @@
 title: Estonian Internet Foundation's eeID Documentation
 
 toc_footers:
-
-- [Estonian Internet Foundation](https://internet.ee)
-- [Sign Up for eeID](https://eeid.ee)
-- [Powered by Slate](https://github.com/slatedocs/slate)
+   - <a href='https://internet.ee'>Estonian Internet Foundation</a>
+   - <a href='https://eeid.ee'>Sign Up for eeID</a>
+   - <a href='https://github.com/slatedocs/slate'>Powered by Slate</a>
 includes:
 
-## search: true
+search: true
 code_clipboard: true
+---
 
 # Introduction
 
@@ -19,16 +19,11 @@ code_clipboard: true
 Welcome to the Estonian Internet Foundation's eeID documentation! This document describes the technical characteristics of the Estonian Internet Foundation eeID services and includes advice for interfacing the client application with e-services. The Estonian Internet Foundation's eeID services offer a robust and secure framework for identity management, enabling both authentication and identification processes for users and organizations.
 
 ## Key Components
-
-
-
 ### [eeID Authentication Service](#eeid-authentication):
 
 - The authentication service is based on the OpenID Connect protocol, which is an extension of the OAuth 2.0 framework. It provides a standardized method for verifying user identities across various applications and platforms.
 - Users can authenticate using multiple methods, including Mobiil-ID, ID card, Smart-ID, EU-citizen cross-border authentication and FIDO2 Web Authentication (Passkey Authentication). This flexibility allows organizations and private individuals to choose the most suitable authentication method for their needs.
 - The service issues identity tokens that contain essential user information, enabling applications to confirm identities and manage user access securely.
-
-
 
 ### [eeID Signing Service](#eeid-signing):
 
@@ -36,16 +31,12 @@ Welcome to the Estonian Internet Foundation's eeID documentation! This document 
 - The result is an ASiC-E container with a long-term-valid signature — timestamped and with a revocation check embedded — which is what Estonian counterparties and the DigiDoc4 client expect.
 - Signing runs either on a page eeID hosts, or headlessly against your own interface. In hash-only mode eeID is given the document's digests and never receives the document itself.
 
-
-
 ### [eeID Identification Service](#eeid-identification):
 
 - The identification service complements the authentication service by providing an API for creating identification requests and verifying user identities based on specific criteria, such as unique identifiers (subject) or personal details (name).
 - Organizations can initiate identification requests to confirm user identities. eeID records whether the authenticated data matches the claims you provided (`claims_matched`), but **authentication success is separate from business match** — your service decides how to handle mismatches (for example manual review, approval, or rejection).
 - This service is particularly valuable in sectors that require stringent identity verification, such as finance, healthcare, government, and domain registries, especially in light of the recently applied [NIS2 directive](https://digital-strategy.ec.europa.eu/en/policies/nis2-directive), which emphasizes the importance of robust cybersecurity measures and identity verification processes.
 - By streamlining the identification process, the service enhances security and efficiency, allowing organizations to manage user verification seamlessly.
-
-
 
 # OpenID Connect
 
@@ -60,11 +51,7 @@ Limited subset from standards was chosen and some adjustments were made. The mai
 - Cross-border authentication based on the technical specification of [eIDAS](https://digital-strategy.ec.europa.eu/en/policies/discover-eidas).
 - Dynamic registration of the client application is not supported. The client application is registered in [eeID manager](https://eeid.ee) by a separate procedure.
 
-
-
 # Getting Started
-
-
 
 ## Creating an account
 
@@ -72,44 +59,41 @@ To get started with eeID, you'll need to create a free personal account and veri
 Every person who uses eeID signs in to a user account. Your user account is your identity on eeID and has a personal profile.
 
 1. Navigate to [https://eeid.ee/](https://eeid.ee/).
+
 2. You have two options to create an account:
-
-
 
 ### Option 1: Create Account Form
 
 1. Click `CREATE AN ACCOUNT`.
 2. Fill in the registration form with your:
-  - Email address
-  - Password (must be at least 8 characters)
-  - First name
-  - Last name
-  - Phone number
-  - Country
+   - Email address
+   - Password (must be at least 8 characters)
+   - First name
+   - Last name
+   - Phone number
+   - Country
 3. Accept the Terms and Conditions.
 4. Click `SIGN UP`.
 5. Verify your email address by clicking the link sent to your inbox.
-
-
 
 ### Option 2: Sign in with eeID Authentication
 
 1. Click `SIGN IN WITH eeID`.
 2. Choose your preferred authentication method:
-  - ID card
-  - Mobile-ID 
-  - Smart-ID
-  - EU citizen authentication
-  - Passkey
+   - ID card
+   - Mobile-ID 
+   - Smart-ID
+   - EU citizen authentication
+   - Passkey
 3. Complete the authentication process
 4. After successful authentication, you'll be redirected to a pre-filled registration form containing your:
-  - First name
-  - Last name
-  - Personal identification code
-  - Country
+   - First name
+   - Last name
+   - Personal identification code
+   - Country
 5. Complete any remaining required fields:
-  - Email address
-  - Phone number
+   - Email address
+   - Phone number
 6. Accept the Terms and Conditions
 7. Click `Create Account`
 8. Verify your email address by clicking the link sent to your inbox.
@@ -118,16 +102,14 @@ After creating your account and verifying your email, you can log in and start u
 
 ## Types of accounts
 
-
-
 ### User accounts
 
 If you signed up for your own account on eeID, you are using a personal account. Personal accounts represent individual users and have a unique profile with verified identity information. With a personal account, you can:
 
-- Create and manage your own services
-- Join or create organizations
-- Authenticate using various methods (ID card, Mobile-ID, Smart-ID, etc.)
-- Create and manage passkeys for passwordless authentication
+  - Create and manage your own services
+  - Join or create organizations
+  - Authenticate using various methods (ID card, Mobile-ID, Smart-ID, etc.)
+  - Create and manage passkeys for passwordless authentication
 
 All personal accounts can own an unlimited number of services.
 
@@ -140,6 +122,7 @@ Like user accounts, organizations can own services. However, you cannot sign in 
 The users within an organization can be given different roles, which grant different levels of access to the organization and its data:
 
 - **Organization Owner**: Has complete administrative access to the organization, including the ability to edit organization data, add/remove members and manage billing. For security reasons, it's recommended to have at least two organization owners.
+
 - **Organization Member**: The default role with permissions to create and update services and view authentication information.
 
 All organizations can own an unlimited number of services, making them suitable for businesses of any size.
@@ -149,48 +132,44 @@ All organizations can own an unlimited number of services, making them suitable 
 When you create a new organization, it doesn't have any services associated with it. For more information on adding services to your organization, see [Creating a new service](#creating-a-new-service) and [Transferring a service](#transferring-a-service).
 
 1. From the main menu select `Organizations` to go to the organization management view. Click on `+ Create New Organziation`.
+
 2. Follow the prompts to create your organization:
 
-- **Organization name** - enter the name for your organization.
-- **Contact email** - enter the email address that will be used for communications regarding the organization and its services.
-- **Description** - provide a brief description of your organization and its purpose.
-- **URL** - enter your organization's website URL (optional).
-- **Locale** - select the preferred language for communications with your organization.
-
-
+* **Organization name** - enter the name for your organization.
+* **Contact email** - enter the email address that will be used for communications regarding the organization and its services.
+* **Description** - provide a brief description of your organization and its purpose.
+* **URL** - enter your organization's website URL (optional).
+* **Locale** - select the preferred language for communications with your organization.
 
 ## Setting your billing info
 
 Your account's billing info is where eeID sends receipts and other billing-related information. You can set up billing information for both personal and organization accounts.
 
 ### For personal accounts:
-
 1. From the main menu select `Account` to go to your profile view
 2. Click `Edit details`
 3. Under `Billing data` fill in the following information:
-  - Billing recipient name*
-  - Billing email address*
-  - IBAN (for automatic payments)
-  - Country*
-  - VAT number (if applicable)
-  - Registration code
-  - Street address
-  - City
-  - Postal code
-
-
+   - Billing recipient name*
+   - Billing email address*
+   - IBAN (for automatic payments)
+   - Country*
+   - VAT number (if applicable)
+   - Registration code
+   - Street address
+   - City
+   - Postal code
 
 ### For organization accounts:
-
 1. Navigate to your organization by either:
-  - Selecting `Organizations` from the main menu and clicking the organization name, or
-  - Using the account dropdown menu in the top navigation bar
+   - Selecting `Organizations` from the main menu and clicking the organization name, or
+   - Using the account dropdown menu in the top navigation bar
 2. Click `Account` followed by `Settings`.
 3. Locate the `Billing data` section and complete the required billing information fields.
 
 Fields marked with * are required. Organization owners can edit billing information, while regular members can only view it.
 
 You can also enable automatic balance reloading for both personal and organization accounts to ensure uninterrupted service.
+
 
 ## Creating a new service
 
@@ -200,27 +179,27 @@ You can create a new service on your personal account or any organization where 
 
 ![Create New Service](images/create_new_service.png)
 
-1. Fill in the form
+2. Fill in the form
 
 ![New Service Form](images/new_service_form.png)
 
-1. All the fields must be valid to proceed.
+3. All the fields must be valid to proceed.
 
-- **Type** - enter the type of your service (`Authentication`, `Identification` or `Signing`). A signing service has its own, shorter form — see [Setting up a signing service](#setting-up-a-signing-service).
-- **Owner** - select who will own this service - either your personal account or an organization you belong to. The owner will be responsible for managing the service settings, billing, and access control.
-- **Service name** - enter the name for your service. NB! This will ultimately appear in-front of your customers. You can provide translations of the service name in multiple languages (English, Estonian, and Russian) by clicking the "Update name translations" link below the service name field. This allows your service to display a localized name to users based on their language preference. If translations are not provided, the default service name will be used.
-- **Description** - provide a brief description of your service. It should be concise, ideally one sentence.
-- **Approval description** - in this field, provide details about what you are building and who your target customers are.
-- **Redirection URLs** (`Authentication`) - specify one or more URLs where users should be redirected to after they have been authenticated. You can enter multiple URLs by placing each URL on a separate line in the textarea field. If you do not know what you will use, just enter `http://localhost/callback` for now. The value can be changed later if needed. NB! Ensure that redirect URLs use the HTTPS protocol. HTTP is only permitted for local development environments (e.g., localhost).
-- **Webhook URL** (`Identification`) - specify the URL where the service will send notifications about the status of identification requests. This is a critical field for services that require real-time updates on the verification process. Ensure the provided URL is secure (HTTPS) and can handle incoming requests. The path must contain `eeid/webhooks/identification_requests`.
-- **Environment** - indicate the environment in which you will be using the service. `Test` is free and used for testing purposes.
-- **Authentication scope** - choose the authentication scope you wish to support. See the [Authentication scope](#authentication-scope) section for more details. The following scopes are supported: `openid`, `webauthn`, `phone` and `email`.
-- **Authentication methods** - choose the authentication methods you wish to support. You can select one or more methods based on your preferred country.
-- **Consent screen** (`Authentication`) - configure it to skip the "consent screen", which is the screen where the user must explicitly agree to giving the service access to their data and allow perform operations on their behalf.
-- **Choose logo** (`Authentication`) - upload a logo for your service.
-- **Age restriction** (`Authentication`, optional) - enable age restriction and set a minimum age for your service. When enabled, eeID checks the authenticated user's date of birth against the configured minimum age before finalizing consent. If the requirement is not met, the authorization is rejected and the client application receives an `access_denied` error.
-**NB!** The date of birth is not available for every authentication method: Latvian eParaksts, ID cards other than Estonian and Belgian ones, and Smart-ID users with a new-format Latvian personal code (starting with 32) whose certificate does not contain the date of birth. When age restriction is enabled, eeID cannot verify the age of these users and rejects their authentication with an `access_denied` error. If your service must accept them, leave age restriction disabled and check the age in your application.
-- **Submission** - review all the details entered in the form, and if everything is correct, click on `SUBMIT FOR APPROVAL` to submit your service.
+* **Type** - enter the type of your service (`Authentication`, `Identification` or `Signing`). A signing service has its own, shorter form — see [Setting up a signing service](#setting-up-a-signing-service).
+* **Owner** - select who will own this service - either your personal account or an organization you belong to. The owner will be responsible for managing the service settings, billing, and access control.
+* **Service name** - enter the name for your service. NB! This will ultimately appear in-front of your customers. You can provide translations of the service name in multiple languages (English, Estonian, and Russian) by clicking the "Update name translations" link below the service name field. This allows your service to display a localized name to users based on their language preference. If translations are not provided, the default service name will be used.
+* **Description** - provide a brief description of your service. It should be concise, ideally one sentence.
+* **Approval description** - in this field, provide details about what you are building and who your target customers are.
+* **Redirection URLs** (`Authentication`) - specify one or more URLs where users should be redirected to after they have been authenticated. You can enter multiple URLs by placing each URL on a separate line in the textarea field. If you do not know what you will use, just enter `http://localhost/callback` for now. The value can be changed later if needed. NB! Ensure that redirect URLs use the HTTPS protocol. HTTP is only permitted for local development environments (e.g., localhost).
+* **Webhook URL** (`Identification`) - specify the URL where the service will send notifications about the status of identification requests. This is a critical field for services that require real-time updates on the verification process. Ensure the provided URL is secure (HTTPS) and can handle incoming requests. The path must contain `eeid/webhooks/identification_requests`.
+* **Environment** - indicate the environment in which you will be using the service. `Test` is free and used for testing purposes.
+* **Authentication scope** - choose the authentication scope you wish to support. See the [Authentication scope](#authentication-scope) section for more details. The following scopes are supported: `openid`, `webauthn`, `phone` and `email`.
+* **Authentication methods** - choose the authentication methods you wish to support. You can select one or more methods based on your preferred country.
+* **Consent screen** (`Authentication`) - configure it to skip the "consent screen", which is the screen where the user must explicitly agree to giving the service access to their data and allow perform operations on their behalf.
+* **Choose logo** (`Authentication`) - upload a logo for your service.
+* **Age restriction** (`Authentication`, optional) - enable age restriction and set a minimum age for your service. When enabled, eeID checks the authenticated user's date of birth against the configured minimum age before finalizing consent. If the requirement is not met, the authorization is rejected and the client application receives an `access_denied` error.
+  **NB!** The date of birth is not available for every authentication method: Latvian eParaksts, ID cards other than Estonian and Belgian ones, and Smart-ID users with a new-format Latvian personal code (starting with 32) whose certificate does not contain the date of birth. When age restriction is enabled, eeID cannot verify the age of these users and rejects their authentication with an `access_denied` error. If your service must accept them, leave age restriction disabled and check the age in your application.
+* **Submission** - review all the details entered in the form, and if everything is correct, click on `SUBMIT FOR APPROVAL` to submit your service.
 
 Once you submit the form, it will be reviewed by the service administrators
 at the [Estonian Internet Foundation](https://www.internet.ee/)
@@ -246,19 +225,23 @@ Before transferring a service, ensure you meet these requirements:
 Note that when a service is transferred, all new transactions and authentication records will also be transferred to the new owner. A signing service's signings move with it too; charges made before the transfer stay with the previous owner.
 
 1. Navigate to the main page of the service.
-2. Under your service name, click `Transfer Service`.
-3. Select the dropdown menu and click an organization or a user.
-4. Optionally, in the "Service name" field, type a new name for the service.
-5. Click `Submit`
 
+2. Under your service name, click `Transfer Service`.
+
+3. Select the dropdown menu and click an organization or a user.
+
+4. Optionally, in the "Service name" field, type a new name for the service.
+
+5. Click `Submit`
 
 
 # Authentication scope
 
 By default, the eeID services facilitate the following authentication scope:
 
-- `openid` - compulsory (required by the OpenID Connect protocol).
-- `phone` - can be used to request the user’s phone number in the identity token. This option is targeted for client applications that use i.e Mobile-ID, which requires user’s phone number for input, as a means for giving digital signatures. The claims `phone` and `phone_number_verified` are issued in the identity token. For example:
+* `openid` - compulsory (required by the OpenID Connect protocol).
+
+* `phone` - can be used to request the user’s phone number in the identity token. This option is targeted for client applications that use i.e Mobile-ID, which requires user’s phone number for input, as a means for giving digital signatures. The claims `phone` and `phone_number_verified` are issued in the identity token. For example:
 
 ```shell
 "sub": "EE60001019906",
@@ -266,7 +249,7 @@ By default, the eeID services facilitate the following authentication scope:
 "phone_number_verified": true
 ```
 
-- `email` - can be used to request the user’s e-mail address in the identity token. eeID does not look up or generate an e-mail address: the claims `email` and `email_verified` are issued only when the authentication method itself provides an address. For example:
+* `email` - can be used to request the user’s e-mail address in the identity token. eeID does not look up or generate an e-mail address: the claims `email` and `email_verified` are issued only when the authentication method itself provides an address. For example:
 
 ```shell
 "sub": "EE60001019906",
@@ -274,37 +257,32 @@ By default, the eeID services facilitate the following authentication scope:
 "email_verified": false
 ```
 
-The `email` claim is not always present, even when the `email` scope is granted:
+<aside class="warning">
+The <code>email</code> claim is not always present, even when the <code>email</code> scope is granted:
+<ul>
+<li><b>ID-card</b> - the address is read from the authentication certificate, if the certificate contains one. Many current Estonian ID-card certificates do not, so the claim is often missing. When present, <code>email_verified</code> is <code>false</code>.</li>
+<li><b>Smart-ID and Mobile-ID</b> - these services do not provide an e-mail address, so the claim is never issued.</li>
+</ul>
+There is no service setting or request parameter that makes eeID always issue the claim. Do not use <code>email</code> to match users to accounts - use the <code>sub</code> claim, which is always present and unique to the person.
+</aside>
 
-- **ID-card** - the address is read from the authentication certificate, if the certificate contains one. Many current Estonian ID-card certificates do not, so the claim is often missing. When present, `email_verified` is `false`.
-- **Smart-ID and Mobile-ID** - these services do not provide an e-mail address, so the claim is never issued.
-
- There is no service setting or request parameter that makes eeID always issue the claim. Do not use `email` to match users to accounts - use the `sub` claim, which is always present and unique to the person.
-
-- `webauthn` - authentication scope leverages passkeys, a cutting-edge technology that replaces traditional passwords with a more secure and user-friendly approach. Passkeys, as described in [FIDO Alliance's Passkeys 101](https://fidoalliance.org/passkeys-101/), utilize public key cryptography to enable users to authenticate using local authenticators such as biometrics, security keys, or other trusted devices. This method simplifies the authentication process while significantly enhancing security, providing a seamless and secure experience for users across the web.
-
-
+* `webauthn` - authentication scope leverages passkeys, a cutting-edge technology that replaces traditional passwords with a more secure and user-friendly approach. Passkeys, as described in [FIDO Alliance's Passkeys 101](https://fidoalliance.org/passkeys-101/), utilize public key cryptography to enable users to authenticate using local authenticators such as biometrics, security keys, or other trusted devices. This method simplifies the authentication process while significantly enhancing security, providing a seamless and secure experience for users across the web.
 
 ## Passkeys
 
 Passkeys provide a convenient way to streamline future authentications after initial identity verification. They leverage the [WebAuthn](https://en.wikipedia.org/wiki/WebAuthn) standard to allow users to authenticate using their device's built-in security features like fingerprint sensors, facial recognition, or PIN codes.
 
 ### What are Passkeys in eeID?
-
 After authenticating through eeID's primary authentication methods (like Mobile-ID, Smart-ID, or ID-card), users can create a passkey - a cryptographic credential tied to their verified identity. This passkey can then be used for subsequent authentications from the same device, making the process faster while maintaining security. The passkey works by creating a cryptographic key pair where the private key stays securely on the user's device.
 
 ### Key Benefits
-
 - **Streamlined Re-authentication**: Once identity is verified through eeID's primary methods, subsequent logins can be completed quickly using device biometrics or PIN
 - **Device-Specific Security**: Passkeys are securely stored on user devices and can't be phished or compromised
 - **Convenience**: Eliminates the need to repeatedly use primary authentication methods while maintaining security
 - **Multi-device Support**: Passkeys can be synchronized across a user's trusted devices through cloud services
 - **Enhanced User Experience**: Provides a faster authentication option while preserving eeID's strong identity verification
 
-
-
 ### How They Work with eeID
-
 1. User first authenticates using a primary eeID method to verify their identity
 2. User can then create a passkey for that device
 3. For future authentications from that device, user can choose to use their passkey
@@ -314,37 +292,28 @@ Passkeys complement eeID's existing authentication methods by providing a secure
 
 ## Creating a passkey
 
-1. **Initial Authentication**
-
+1. <b>Initial Authentication</b>
 Before creating a WebAuthn credential (passkey), users must first verify their identity using an authentication method provided by the eeID service or, if unavailable, an AI-powered identity verification platform ([Veriff](https://www.veriff.com/)). This step is crucial for ensuring the user's identity is securely verified through a recognized and trusted authentication method.
 
-1. **eeID as Identity Provider**
-
+2. <b>eeID as Identity Provider</b>
 Once the initial authentication is successful, the eeID service acts as an identity provider.
 In this role, it verifies and stores the authenticated data, establishing a secure and
 trusted identity framework for the user.
 
-1. **Creating the Webauthn Credential (passkey)**
-
+3. <b>Creating the Webauthn Credential (passkey)</b>
 Following the successful authentication through eeID,
 the user can proceed to create a passkey. This process involves:
-
-- **Registering a Local Authenticator.** The user will register a local authenticator,
+  * <b>Registering a Local Authenticator.</b> The user will register a local authenticator,
   such as a biometric identifier (fingerprint, facial recognition, etc.) or a security key.
-- **Public Key Cryptography.** The WebAuthn method leverages public key cryptography,
+  * <b>Public Key Cryptography.</b> The WebAuthn method leverages public key cryptography,
   where a private key is stored on the user's local device, and a public key is
   stored on the server. This setup ensures a secure and password-less authentication process.
-- **Credential ID.** Upon successful registration, a unique Credential ID is generated, which will be used for future authentications.
+  * <b>Credential ID.</b> Upon successful registration, a unique Credential ID is generated, which will be used for future authentications.
 
-1. **Future Authentications**
-
-  
-With the passkey created, the user can now use this method for future authentications. When logging in:
-
-- The user will be prompted to authenticate using their local authenticator.
-- The server verifies the authentication using the stored public key, ensuring a secure and swift login process.
-
-
+4. <b>Future Authentications</b>
+<br>With the passkey created, the user can now use this method for future authentications. When logging in:
+  * The user will be prompted to authenticate using their local authenticator.
+  * The server verifies the authentication using the stored public key, ensuring a secure and swift login process.
 
 ## Deleting a passkey
 
@@ -358,21 +327,22 @@ It's important to manage your passkeys securely. You may want to delete a passke
 
 There are two ways to remove passkeys, each affecting different parts of the credential pair:
 
-1. **Device-specific Deletion**
-
-  
-This removes the private key stored on your device. You should do this before selling/disposing of devices:
-
-- For Windows: Navigate to Settings > Accounts > Passkeys to manage your passkeys. For detailed instructions, see the [Windows Passkey Management Guide](https://support.microsoft.com/en-us/windows/manage-your-passkeys-in-windows-6a70599a-25e1-4461-86be-d67d1023c69f)
-- For macOS: Go to the Passwords app on your Mac. For detailed instructions, see the [macOS Passkey Management Guide](https://support.apple.com/guide/passwords/remove-mchl77e2cb66/mac)
-- For iOS: Go to the Passwords app. For detailed instructions, see the [iOS Passkey Management Guide](https://support.apple.com/en-us/104955)
-- For Android: Go to Google Account > Security > Passkeys and security keys. For detailed instructions, see the [Android Passkey Management Guide](https://support.google.com/accounts/answer/13548313?hl=en)
-- For Chrome: Go to Settings > Autofill and passwords > Passkeys. For detailed instructions, see the [Chrome Passkey Management Guide](https://support.google.com/chrome/answer/13168025?hl=en)
-
-  
-  
-2. **eeID Manager Deletion**  
-This removes the public key stored on eeID servers, effectively invalidating the credential pair: - Log in or create a personal account in [eeID Manager](https://eeid.ee) - Navigate to your Account page - Under "Sign in and security", click `Show Passkeys` - Find the passkey you want to remove and click the delete button - Confirm the deletion
+1. <b>Device-specific Deletion</b>
+<br>This removes the private key stored on your device. You should do this before selling/disposing of devices:
+  - For Windows: Navigate to Settings > Accounts > Passkeys to manage your passkeys. For detailed instructions, see the [Windows Passkey Management Guide](https://support.microsoft.com/en-us/windows/manage-your-passkeys-in-windows-6a70599a-25e1-4461-86be-d67d1023c69f)
+  - For macOS: Go to the Passwords app on your Mac. For detailed instructions, see the [macOS Passkey Management Guide](https://support.apple.com/guide/passwords/remove-mchl77e2cb66/mac)
+  - For iOS: Go to the Passwords app. For detailed instructions, see the [iOS Passkey Management Guide](https://support.apple.com/en-us/104955)
+  - For Android: Go to Google Account > Security > Passkeys and security keys. For detailed instructions, see the [Android Passkey Management Guide](https://support.google.com/accounts/answer/13548313?hl=en)
+  - For Chrome: Go to Settings > Autofill and passwords > Passkeys. For detailed instructions, see the [Chrome Passkey Management Guide](https://support.google.com/chrome/answer/13168025?hl=en)
+<br>
+<br>
+2. <b>eeID Manager Deletion</b>
+<br>This removes the public key stored on eeID servers, effectively invalidating the credential pair:
+  - Log in or create a personal account in [eeID Manager](https://eeid.ee)
+  - Navigate to your Account page
+  - Under "Sign in and security", click `Show Passkeys`
+  - Find the passkey you want to remove and click the delete button
+  - Confirm the deletion
 
 For maximum security when compromised:
 
@@ -386,11 +356,7 @@ If you suspect unauthorized access, you should delete the passkey immediately th
 
 # eeID Authentication
 
-
-
-## Requests
-
-
+## Requests 
 
 ### Authentication request
 
@@ -425,7 +391,7 @@ GET https://auth.eeid.ee/hydra-public/oauth2/auth?client_id=oidc-b8ab3705-c25f-4
 &country=LV
 ```
 
-  
+<br>
 Example for [PKCE](#pkce-proof-key-for-code-exchange)/public client:
 
 ```shell
@@ -438,8 +404,6 @@ GET https://auth.eeid.ee/hydra-public/oauth2/auth?client_id=oidc-b8ab3705-c25f-4
 &code_challenge=R8Kf3up4QxQhM9E7Q4P1H0IrbIee8f4Y2m5kY2C4QGA
 ```
 
-
-
 ### Redirect request
 
 The redirect request is a HTTP GET request which is used to redirect the user back to the return address entered upon registration of the client application in [eeID manager](https://eeid.ee). In the redirect request an authorization code is sent to the client application, based on which the client application will request the access token in order to get personal identification code, name and other attributes of the authenticated person. The security code state received in the authentication request is mirrored back. Read more about forming and verifying state from [Protection against false request attacks](#protection).
@@ -450,8 +414,7 @@ An example of a redirect request:
 GET https://eservice.institution.ee/callback?code=71ed5797c3d957817d31&
 state=OFfVLKu0kNbJ2EZk
 ```
-
-  
+<br>
 Request might contain other URL parameters, that client application must ignore.
 
 If eeID is unable to process an authentication request - there will be an error in the request. eeID transfers an error message (URL parameter `error`) and the description of the error (URL parameter `error_description`) in the redirect request:
@@ -461,8 +424,7 @@ GET https://eservice.institution.ee/callback?error=invalid_scope&error_descripti
 The+requested+scope+is+invalid%2C+unknown%2C+or+malformed.+The+OAuth+2.0+Client+is+not+allowed+to+request+scope+%27invalid_scope%27.
 &state=0b60fe50138f8fdd56afd2a6ab7a40f9
 ```
-
-  
+<br>
 If the service has age restriction enabled and the authenticated user does not meet the configured minimum age, eeID returns an authorization error. The same error, with `error_description=Date+of+birth+is+missing.`, is returned when the user's date of birth is not available:
 
 ```shell
@@ -470,8 +432,7 @@ GET https://eservice.institution.ee/callback?error=access_denied&error_descripti
 User+must+be+at+least+18+years+old.
 &state=0b60fe50138f8fdd56afd2a6ab7a40f9
 ```
-
-  
+<br>
 Redirect request errors can be caused by both technical issues (for example, misconfiguration) and policy decisions (for example, age restriction). The client application should always check whether an `error` parameter is present and handle it accordingly.
 
 ### Identity token request
@@ -491,28 +452,25 @@ grant_type=authorization_code&
 code=71ed5797c3d957817d31&
 redirect_uri=https%3A%2F%2Feservice.institution.ee%2Fcallback
 ```
-
-  
+<br>
 There are two supported client authentication modes for token request:
 
 1. **Confidential client** (`token_endpoint_auth_method=client_secret_basic`):
-  include `Authorization: Basic base64(<client_id>:<client_secret>)`.
+   include `Authorization: Basic base64(<client_id>:<client_secret>)`.
 2. **Public PKCE client** (`token_endpoint_auth_method=none`):
-  do not send client secret, send `client_id` and `code_verifier` in request body.
+   do not send client secret, send `client_id` and `code_verifier` in request body.
 
 The body of the HTTP POST request must be presented in a serialised [format](https://openid.net/specs/openid-connect-core-1_0.html#FormSerialization) based on the OpenID Connect protocol. The body of the request must include the `code` received from the authentication service.
 
 The body of the request must include the following parameters:
 
-
-| Element         | Description                                                                                |
-| --------------- | ------------------------------------------------------------------------------------------ |
-| `grant_type`    | The `authorization_code` value required based on the protocol                              |
-| `code`          | The authorization code received from the authentication service                            |
-| `redirect_uri`  | The redirect URL sent in the authorisation request                                         |
-| `client_id`     | Required for public PKCE clients                                                           |
-| `code_verifier` | Required for public PKCE clients. Must match the `code_challenge` sent in the auth request |
-
+Element        | Description
+-------------- | --------------
+`grant_type` | The `authorization_code` value required based on the protocol
+`code` | The authorization code received from the authentication service
+`redirect_uri`| The redirect URL sent in the authorisation request
+`client_id` | Required for public PKCE clients
+`code_verifier` | Required for public PKCE clients. Must match the `code_challenge` sent in the auth request
 
 PKCE/public client token request example:
 
@@ -533,14 +491,12 @@ PKCE requirement follows OAuth2 Authorization Code + PKCE best practices. For fl
 
 The server verifies that the identity token is requested by the right application and issues the identity token included in the response body. The response body uses JSON format consisting four elements:
 
-
-| Element        | Description                                                                                                                          |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `access_token` | OAuth 2.0 access certificate. With access token the client application can issue authenticated user’s data from `userinfo` endpoint. |
-| `token_type`   | OAuth 2.0 access token type with bearer value                                                                                        |
-| `expires_in`   | The validity period of the OAuth 2.0 access token                                                                                    |
-| `id_token`     | Identity token. Presented in [JWS Compact Serialization](https://tools.ietf.org/html/rfc7515#section-3.1) form                       |
-
+Element        | Description
+-------------- | --------------
+`access_token` | OAuth 2.0 access certificate. With access token the client application can issue authenticated user’s data from `userinfo` endpoint.
+`token_type` | OAuth 2.0 access token type with bearer value
+`expires_in`| The validity period of the OAuth 2.0 access token
+`id_token` | Identity token. Presented in [JWS Compact Serialization](https://tools.ietf.org/html/rfc7515#section-3.1) form
 
 The identity token is a certificate of the fact of authentication issued by eeID. The identity token is issued in [JSON Web Token](https://jwt.io/), JWT format. The identity token is always [signed](https://tools.ietf.org/html/rfc7515#section-5.2). Example: 
 
@@ -566,34 +522,31 @@ The identity token is a certificate of the fact of authentication issued by eeID
   "at_hash": "X0MVjwrmMQs/IBzfU2osvw=="
 }
 ```
-
-  
+<br>
 The following claims are presented in the identity token:
 
-
-| JSON element (claim)               | Description                                                                                                                                                                                                                                                                                                                                                                  |
-| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `jti`                              | Identity token identifier                                                                                                                                                                                                                                                                                                                                                    |
-| `iss`                              | Issuer of the certificate                                                                                                                                                                                                                                                                                                                                                    |
-| `aud`                              | ID of a client application that requested authentication (the value of `client_id` field specified upon directing the user to the authentication process)                                                                                                                                                                                                                    |
-| `exp`                              | `1530295852` - expiration time of the certificate (in Unix epoch format)                                                                                                                                                                                                                                                                                                     |
-| `iat`                              | `1530295852` - time of issue of the certificate (in Unix epoch format)                                                                                                                                                                                                                                                                                                       |
-| `nbf`                              | `1530295852` - validity start time of the certificate (in Unix epoch format)                                                                                                                                                                                                                                                                                                 |
-| `sub`                              | The identifier of the authenticated user (personal identification code or eIDAS identifier) with the prefix of the country code of the citizen (country codes based on [the ISO 3166-1 alpha-2 standard](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2#:~:text=ISO%203166%2D1%20alpha%2D2%20codes%20are%20two%2Dletter,special%20areas%20of%20geographical%20interest.)). |
-| `profile_attributes`               | The data of the authenticated user, including the eIDAS attributes                                                                                                                                                                                                                                                                                                           |
-| `profile_attributes.date_of_birth` | `2000-01-01` - the date of birth of the authenticated user in the ISO_8601 format. Omitted when the authentication method does not provide it (see the note under *Age restriction* in [Creating a new service](#creating-a-new-service)).                                                                                                                                   |
-| `profile_attributes.given_name`    | The first name of the authenticated user                                                                                                                                                                                                                                                                                                                                     |
-| `profile_attributes.family_name`   | The surname of the authenticated user                                                                                                                                                                                                                                                                                                                                        |
-| `amr`                              | The authentication method used for user authentication. Example values: `mID` - Mobile-ID, `idcard` - Estonian ID card, `eIDAS` - cross-border, `smartid` - Smart-ID                                                                                                                                                                                                         |
-| `acr`                              | `high` - level of authentication based on the eIDAS LoA (level of assurance). Possible values: `low`, `substantial`, `high`                                                                                                                                                                                                                                                  |
-| `state`                            | The authentication request's `state` parameter value                                                                                                                                                                                                                                                                                                                         |
-| `nonce`                            | The authentication request's `nonce` parameter value. Value is present only in case the `nonce` parameter was sent in the authentication request                                                                                                                                                                                                                             |
-| `at_hash`                          | The access token hash (not used)                                                                                                                                                                                                                                                                                                                                             |
-| `email`                            | The user's e-mail address, issued only if the `email` scope was requested and the authentication method provided an address (never for Smart-ID or Mobile-ID). See [Authentication scope](#authentication-scope)                                                                                                                                                             |
-| `email_verified`                   | `false` - the e-mail address of the user has not been verified                                                                                                                                                                                                                                                                                                               |
-| `phone_number`                     | `+37200000766` - the phone number is presented in E.164 format and prefixed by a country code (if present)                                                                                                                                                                                                                                                                   |
-| `phone_number_verified`            | `true` - the ownership of the phone number to the authenticating user has been confirmed                                                                                                                                                                                                                                                                                     |
-
+| JSON element (claim)             | Description
+| --------------------------- | ----------------
+| `jti` | Identity token identifier
+| `iss` | Issuer of the certificate
+| `aud` | ID of a client application that requested authentication (the value of `client_id` field specified upon directing the user to the authentication process)
+| `exp` | `1530295852` - expiration time of the certificate (in Unix epoch format)
+| `iat` | `1530295852` - time of issue of the certificate (in Unix epoch format)
+| `nbf` | `1530295852` - validity start time of the certificate (in Unix epoch format)
+| `sub` | The identifier of the authenticated user (personal identification code or eIDAS identifier) with the prefix of the country code of the citizen (country codes based on [the ISO 3166-1 alpha-2 standard](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2#:~:text=ISO%203166%2D1%20alpha%2D2%20codes%20are%20two%2Dletter,special%20areas%20of%20geographical%20interest.)).
+| `profile_attributes` | The data of the authenticated user, including the eIDAS attributes
+| `profile_attributes.date_of_birth` | `2000-01-01` - the date of birth of the authenticated user in the ISO_8601 format. Omitted when the authentication method does not provide it (see the note under *Age restriction* in [Creating a new service](#creating-a-new-service)).
+| `profile_attributes.given_name` | The first name of the authenticated user
+| `profile_attributes.family_name` | The surname of the authenticated user
+| `amr` | The authentication method used for user authentication. Example values: `mID` - Mobile-ID, `idcard` - Estonian ID card, `eIDAS` - cross-border, `smartid` - Smart-ID
+| `acr` | `high` - level of authentication based on the eIDAS LoA (level of assurance). Possible values: `low`, `substantial`, `high`
+| `state` | The authentication request's `state` parameter value
+| `nonce` | The authentication request's `nonce` parameter value. Value is present only in case the `nonce` parameter was sent in the authentication request
+| `at_hash` | The access token hash (not used)
+| `email` | The user's e-mail address, issued only if the `email` scope was requested and the authentication method provided an address (never for Smart-ID or Mobile-ID). See [Authentication scope](#authentication-scope)
+| `email_verified` | `false` - the e-mail address of the user has not been verified
+| `phone_number` | `+37200000766` - the phone number is presented in E.164 format and prefixed by a country code (if present)
+| `phone_number_verified` | `true` - the ownership of the phone number to the authenticating user has been confirmed
 
 Identity token might consist of other OpenID Connect protocol based fields that are not supported by eeID.
 
@@ -609,15 +562,13 @@ Example 1 - transferring an access certificate in the `Authorization` header:
 GET https://auth.eeid.ee/hydra-public/userinfo
 Auhtorization: Bearer AT-20-qWuioSEtFhYVdW89JJ4yWvtI5SaNWep0
 ```
-
-  
+<br>
 Example 2 – transferring of access certificate as an `access_token` parameter:
 
 ```shell
 GET https://auth.eeid.ee/hydra-public/userinfo?access_token=AT-20-qWuioSEtFhYVdW89JJ4yWvtI5SaNWep0
 ```
-
-  
+<br>
 The valid access token response is provided in the JSON format. Example:
 
 ```json
@@ -632,22 +583,19 @@ The valid access token response is provided in the JSON format. Example:
   "sub": "EE60001019906",
 }
 ```
-
-  
+<br>
 The claims included in the response are issued based on the identity token.
 
-
-| JSON element (claim)  | Description                                                                                                                                                                                                                                                                                                                                                                 |
-| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `auth_time`           | The time of successful authentication of the user                                                                                                                                                                                                                                                                                                                           |
-| `sub`                 | The identifier of the authenticated user (personal identification code or eIDAS identifier) with the prefix of the country code of the citizen (country codes based on [the ISO 3166-1 alpha-2 standard](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2#:~:text=ISO%203166%2D1%20alpha%2D2%20codes%20are%20two%2Dletter,special%20areas%20of%20geographical%20interest.)) |
-| `authentication_type` | The authentication method used for user authentication. Example values: `MOBILE_ID` - Mobile-ID, `ID_CARD` - Estonian ID card, `SMART_ID` - Smart-ID, `WEBAUTHN` - Fido Webauthn                                                                                                                                                                                            |
-| `acr`                 | `high` - level of authentication based on the eIDAS LoA (level of assurance). Possible values: `low`, `substantial`, `high`                                                                                                                                                                                                                                                 |
-| `date_of_birth`       | The date of birth of the authenticated user in the ISO_8601 format. Omitted when the authentication method does not provide it                                                                                                                                                                                                                                              |
-| `expiration_time`     | The expiration time of the user information in seconds since the Unix epoch (UTC). Provided if available. This value is typically determined by the validity period of the user's identity document or authentication certificate                                                                                                                                           |
-| `given_name`          | The first name of the authenticated user                                                                                                                                                                                                                                                                                                                                    |
-| `family_name`         | The surname of the authenticated user                                                                                                                                                                                                                                                                                                                                       |
-
+| JSON element (claim)        | Description
+| --------------------------- | ----------------
+| `auth_time` | The time of successful authentication of the user
+| `sub` | The identifier of the authenticated user (personal identification code or eIDAS identifier) with the prefix of the country code of the citizen (country codes based on [the ISO 3166-1 alpha-2 standard](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2#:~:text=ISO%203166%2D1%20alpha%2D2%20codes%20are%20two%2Dletter,special%20areas%20of%20geographical%20interest.))
+| `authentication_type` | The authentication method used for user authentication. Example values: `MOBILE_ID` - Mobile-ID, `ID_CARD` - Estonian ID card, `SMART_ID` - Smart-ID, `WEBAUTHN` - Fido Webauthn
+| `acr` | `high` - level of authentication based on the eIDAS LoA (level of assurance). Possible values: `low`, `substantial`, `high`
+| `date_of_birth` | The date of birth of the authenticated user in the ISO_8601 format. Omitted when the authentication method does not provide it
+| `expiration_time` | The expiration time of the user information in seconds since the Unix epoch (UTC). Provided if available. This value is typically determined by the validity period of the user's identity document or authentication certificate
+| `given_name` | The first name of the authenticated user
+| `family_name` | The surname of the authenticated user
 
 Response body might contain other fields, that client application may ignore.
 
@@ -660,8 +608,6 @@ about the error are returned:
   "error_description": "Token expired. Access token expired at '2022-10-07 14:55:34 +0000 UTC'."
 }
 ```
-
-
 
 ## PKCE (Proof Key for Code Exchange)
 
@@ -681,8 +627,6 @@ The authorization server validates that `code_verifier` matches the original `co
 - Use `token_endpoint_auth_method=none` for public PKCE clients.
 - Use `token_endpoint_auth_method=client_secret_basic` for confidential server-side clients that can safely store a client secret.
 
-
-
 ### Minimal PKCE checklist
 
 - Authorization request must include:
@@ -695,8 +639,6 @@ The authorization server validates that `code_verifier` matches the original `co
   - `redirect_uri`
   - `code_verifier`
 - For PKCE/public clients, do not send client secret.
-
-
 
 ### Why this matters
 
@@ -718,64 +660,49 @@ The client application must perform the following steps:
 `Set-Cookie ESERVICE=07f19702e7e9591c6fa2554e1fcf5f4a; HttpOnly`
 Where `ESERVICE` is a freely selected cookie name. The `HttpOnly` attribute must be applied to the cookie.
 
-1. Set the following value, in the authentication request, for the `state` parameter calculated based on section 1:
+3. Set the following value, in the authentication request, for the `state` parameter calculated based on section 1:
 
 ```shell
 state=07f19702e7e9591c6fa2554e1fcf5f4a
 ```
-
-  
+<br>
 Length of state parameter must be minimally 8 characters. In the course of processing the redirect request, the client application must:
 
-1. Take the `ESERVICE` value of the cookie received with the request.
-2. Verify that the `ESERVICE` value matches the state value mirrored back in the redirect request.
+4. Take the `ESERVICE` value of the cookie received with the request.
+5. Verify that the `ESERVICE` value matches the state value mirrored back in the redirect request.
 
 The redirect request may only be accepted if the checks described above are successful. 
 The key element of the process described above is connection of the `state` value with the session. This is achieved by using a cookie.
 
 ## Endpoints and timeouts
 
-
-
 ### Production service
 
-
-| Endpoint             | URL                                                                                                                                      |
-| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| server discovery     | [https://auth.eeid.ee/hydra-public/.well-known/openid-configuration](https://auth.eeid.ee/hydra-public/.well-known/openid-configuration) |
-| public signature key | [https://auth.eeid.ee/hydra-public/.well-known/jwks.json](https://auth.eeid.ee/hydra-public/.well-known/jwks.json)                       |
-| authorization        | [https://auth.eeid.ee/hydra-public/oauth2/auth](https://auth.eeid.ee/hydra-public/oauth2/auth)                                           |
-| token                | [https://auth.eeid.ee/hydra-public/oauth2/token](https://auth.eeid.ee/hydra-public/oauth2/token)                                         |
-| userinfo             | [https://auth.eeid.ee/hydra-public/userinfo](https://auth.eeid.ee/hydra-public/userinfo)                                                 |
-
-
-
+| Endpoint         | URL 
+| ---------------- | ----------------
+| server discovery | https://auth.eeid.ee/hydra-public/.well-known/openid-configuration 
+| public signature key | https://auth.eeid.ee/hydra-public/.well-known/jwks.json 
+| authorization | https://auth.eeid.ee/hydra-public/oauth2/auth 
+| token | https://auth.eeid.ee/hydra-public/oauth2/token 
+| userinfo | https://auth.eeid.ee/hydra-public/userinfo 
 
 ### Test service
 
-
-| Endpoint             | URL                                                                                                                                                |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| server discovery     | [https://test-auth.eeid.ee/hydra-public/.well-known/openid-configuration](https://test-auth.eeid.ee/hydra-public/.well-known/openid-configuration) |
-| public signature key | [https://test-auth.eeid.ee/hydra-public/.well-known/jwks.json](https://test-auth.eeid.ee/hydra-public/.well-known/jwks.json)                       |
-| authorization        | [https://test-auth.eeid.ee/hydra-public/oauth2/auth](https://test-auth.eeid.ee/hydra-public/oauth2/auth)                                           |
-| token                | [https://test-auth.eeid.ee/hydra-public/oauth2/token](https://test-auth.eeid.ee/hydra-public/oauth2/token)                                         |
-| userinfo             | [https://test-auth.eeid.ee/hydra-public/userinfo](https://test-auth.eeid.ee/hydra-public/userinfo)                                                 |
-
-
-
+| Endpoint         | URL 
+| ---------------- | ----------------
+| server discovery | https://test-auth.eeid.ee/hydra-public/.well-known/openid-configuration
+| public signature key | https://test-auth.eeid.ee/hydra-public/.well-known/jwks.json
+| authorization | https://test-auth.eeid.ee/hydra-public/oauth2/auth
+| token | https://test-auth.eeid.ee/hydra-public/oauth2/token
+| userinfo | https://test-auth.eeid.ee/hydra-public/userinfo
 
 ### Timeouts
 
-
-| Timeout            | Value  | Remark                                                                                                                                                                                                                                                       |
-| ------------------ | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| session            | 30 min | eeID server creates a session with the user identified. If the user doesn’t perform any activity on eeID page, the session will expire in 30 minutes. Note: eeID session must be distinguished from the session between the client application and the user. |
-| SSL/TLS handshake  | 25 s   | In case of ID-card authentication. The user must enter PIN1 within 25 seconds. After the timeout, the authentication will be terminated for security reasons.                                                                                                |
-| Authorization code | 30 s   | The client application must obtain the access token using authorization code within 30 seconds.                                                                                                                                                              |
-
-
-
+| Timeout                      | Value           | Remark
+| ---------------------------- | --------------- | ---------------------------------------------
+| session | 30 min | eeID server creates a session with the user identified. If the user doesn’t perform any activity on eeID page, the session will expire in 30 minutes. Note: eeID session must be distinguished from the session between the client application and the user.
+| SSL/TLS handshake | 25 s | In case of ID-card authentication. The user must enter PIN1 within 25 seconds. After the timeout, the authentication will be terminated for security reasons.
+| Authorization code | 30 s | The client application must obtain the access token using authorization code within 30 seconds.
 
 ## Testing
 
@@ -787,32 +714,25 @@ Users for successful authentication:
 - Smart-ID personal codes: EE - `39901012239`, LV - `050405-10009`, LT - `40504040001`, BE - `04040400287`
 - eIDAS country Czech Republic: select `Testovací profily` from the redirection screen and select a test user for authentication
 
-
-
 ### Mobile ID
 
 The eeID test environment is directed to the Mobiil-ID demo environment. Public test numbers are available for use:
 
-- Test numbers are available [here](https://github.com/SK-EID/MID/wiki/Test-number-for-automated-testing-in-DEMO). Apply only Estonian (EE) test numbers and personal identification codes.
-
-
+* Test numbers are available [here](https://github.com/SK-EID/MID/wiki/Test-number-for-automated-testing-in-DEMO). Apply only Estonian (EE) test numbers and personal identification codes.
 
 ### Smart ID
 
 The eeID test environment is directed to the Smart-ID demo environment. There are two options for use:
 
-- Install the Smart-ID demo application on your device and register a [demo account](https://github.com/SK-EID/smart-id-documentation/wiki/Smart-ID-demo#getting-started).
-- Use [test users](https://github.com/SK-EID/smart-id-documentation/wiki/Environment-technical-parameters#test-accounts-for-automated-testing).
-
-
+* Install the Smart-ID demo application on your device and register a [demo account](https://github.com/SK-EID/smart-id-documentation/wiki/Smart-ID-demo#getting-started).
+* Use [test users](https://github.com/SK-EID/smart-id-documentation/wiki/Environment-technical-parameters#test-accounts-for-automated-testing).
 
 ## Run in Postman
+[<img src="https://run.pstmn.io/button.svg" alt="Run In Postman" style="width: 128px; height: 32px;">](https://www.postman.com/internetee/public/collection/o8k10xt/eeid-authentication-api-v1-0?action=share&creator=37760758)
 
-![Run In Postman](https://run.pstmn.io/button.svg)
+
 
 ## Code examples
-
-
 
 ### OpenID Connect Client with Spring Security
 
@@ -820,13 +740,13 @@ One of the key features of Spring Security 5 was the native support for OAuth2 a
 Making use of the OIDC configuration information (OIDC metadata), integrating with
 the eeID Server gets super easy. This tutorial shows how to use a registered service to login via eeID and access the user details within an ID-token.
 
-**Prerequisites**
+<b>Prerequisites</b>
 
 You should be familiar with Java, Spring Boot, and Spring Security.
 Optionally, you should know how to use IntelliJ IDEA, but you can use any IDE of your choice.
 Make sure you [configure an authentication service](#getting-started) in the [eeID manager](https://eeid.ee) before getting started.
 
-**Setting up the project**
+<b>Setting up the project</b>
 
 1. Visit [start.spring.io](https://start.spring.io/) to create a new Spring Boot project
 2. Select Maven as your build tool and Java as your language
@@ -837,7 +757,7 @@ Make sure you [configure an authentication service](#getting-started) in the [ee
 ![Spring Initializr](images/spring_initializr.png)
 6. Generate the application. Spring Initializr creates an archive with a bootstrap application that includes the selected dependencies. Download and extract the archive, and import the project in an IDE of your choice
 
-**Add a Starting Site**
+<b>Add a Starting Site</b>
 
 Provide a starting site that is publicly available. Create the file `src/main/resources/templates/index.html`.
 Add a link to the protected resource `/secured`.
@@ -857,7 +777,7 @@ Add a link to the protected resource `/secured`.
 </html>
 ```
 
-**Add a Controller**
+<b>Add a Controller</b>
 
 When the user logs in show the username. For that create a controller that handles
 requests for the endpoint `/` and `/secured`. Create the file `src/main/java/com/example/demo/UserController.java`:
@@ -879,8 +799,7 @@ public class UserController {
     }
 }
 ```
-
-  
+<br>
 Create a template called `secured.html` next to `index.html`. Output the attributes for the username and client ID.
 
 ```html
@@ -900,11 +819,10 @@ Create a template called `secured.html` next to `index.html`. Output the attribu
 </body>
 </html>
 ```
-
-  
+<br>
 With these routes in place, we can now set up our security configuration.
 
-**Protect the User Area**
+<b>Protect the User Area</b>
 
 So far there are two unprotected endpoints: `/` and `/secured`.
 Create another class, that enforces OAuth for certain paths. Create the file `src/main/java/com/example/demo/OAuth2SecurityConfig.java` with the following content:
@@ -928,11 +846,12 @@ public class OAuth2SecurityConfig {
 	}
 }
 ```
+<br>
+This enables and configures Spring Web Security.
+The endpoints `/` and `/error` are public. Any other requests must be authenticated using OAuth.
+Spring Security creates a default login page at `/login` that lists all the login options. 
 
-  
-This enables and configures Spring Web Security. The endpoints `/` and `/error` are public. Any other requests must be authenticated using OAuth. Spring Security creates a default login page at `/login` that lists all the login options.
-
-**Configure the OAuth Client**
+<b>Configure the OAuth Client</b>
 
 Define the following client in `src/main/resources/application.yml`:
 
@@ -957,24 +876,28 @@ spring:
           eeid:
             issuer-uri: https://test-auth.eeid.ee/hydra-public
 ```
+<br>
+This triggers Spring Boot to register a client. The client registration gets the id `eeid` which is part of the (default) `redirect-uri`.
+The remaining properties, `client-id`, `client-secret` and `scope` have been defined when
+configuring the client in the [eeID manager](https://eeid.ee) (see [Getting Started](#getting-started)). Make sure you configured correct callback url which is in our case must be `http://localhost:8080/login/oauth2/callback/eeid`.
+You can choose any descriptive `client-name`. This is the string that is used in the default
+login page setup at `/login`.
+<br>
+Spring Boot Security loads all the necessary OpenID configuration from the metadata
+at [https://test-auth.eeid.ee/hydra-public/.well-known/openid-configuration](https://test-auth.eeid.ee/hydra-public/.well-known/openid-configuration)
+and ensures that the user-agent gets redirected to the right endpoints for authentication.
 
-  
-This triggers Spring Boot to register a client. The client registration gets the id `eeid` which is part of the (default) `redirect-uri`. The remaining properties, `client-id`, `client-secret` and `scope` have been defined when configuring the client in the [eeID manager](https://eeid.ee) (see [Getting Started](#getting-started)). Make sure you configured correct callback url which is in our case must be `http://localhost:8080/login/oauth2/callback/eeid`. You can choose any descriptive `client-name`. This is the string that is used in the default login page setup at `/login`.   
-Spring Boot Security loads all the necessary OpenID configuration from the metadata at [https://test-auth.eeid.ee/hydra-public/.well-known/openid-configuration](https://test-auth.eeid.ee/hydra-public/.well-known/openid-configuration) and ensures that the user-agent gets redirected to the right endpoints for authentication.
-
-**Run the Demo Application**
+<b>Run the Demo Application</b>
 
 Start the demo application with `mvn spring-boot:run`. Navigate to `http://localhost:8080` to access the index site.
 Click on the link to access `http://localhost:8080/secured` that triggers a login.
 
 ![Login Screen](images/login_screen.png)
-  
-
+<br>
 After successful login the page shows details retrieved from the ID token.
 
 ![Login Details](images/login_details.png)
-  
-
+<br>
 You can also navigate to `http://localhost:8080/login` to directly access the default login page created by Spring Security.
 
 For further examples and help regarding OAuth2 and Spring Security for a reactive web application visit [Spring Security Reference Documentation](https://docs.spring.io/spring-security/reference/reactive/oauth2/login/index.html).
@@ -982,18 +905,17 @@ For further examples and help regarding OAuth2 and Spring Security for a reactiv
 ### PHP OpenID Connect example
 
 Make sure you [configure am authentication service](#getting-started) in the [eeID manager](https://eeid.ee) before getting started.
-  
-
+<br>
 This example uses the jumbojett basic OpenID Connect client and phpdotenv installed using composer and running on Docker container.
 
-- jumbojett: [https://github.com/jumbojett/OpenID-Connect-PHP](https://github.com/jumbojett/OpenID-Connect-PHP)
-- phpdotenv: [https://github.com/vlucas/phpdotenv](https://github.com/vlucas/phpdotenv)
-- composer: [https://getcomposer.org/](https://getcomposer.org/)
+* jumbojett: [https://github.com/jumbojett/OpenID-Connect-PHP](https://github.com/jumbojett/OpenID-Connect-PHP)
+* phpdotenv: [https://github.com/vlucas/phpdotenv](https://github.com/vlucas/phpdotenv)
+* composer: [https://getcomposer.org/](https://getcomposer.org/)
 
 It takes users to an attributes page after login and display the claims/values that have been passed.
 In the real world you would read the claims and feed them into your authorisation/user-session management process.
 
-**Instructions**
+<b>Instructions</b>
 
 1. Start by creating a new Dockerfile. This file will be used to build an image for your container. In the Dockerfile, include the following lines::
 
@@ -1005,10 +927,12 @@ RUN apt-get update && apt-get install -y \
     unzip
 RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
 ```
-
-  
-This will use the `php:7.4-apache` image as the base for your container and install the necessary dependencies for Composer (zip and unzip). It will then use curl to download the Composer installer and run it to install Composer in the `/usr/local/bin` directory.   
-  
+<br>
+This will use the `php:7.4-apache` image as the base for your container and install the necessary
+dependencies for Composer (zip and unzip). It will then use curl to download the Composer
+installer and run it to install Composer in the `/usr/local/bin` directory.
+<br>
+<br>
 2. Create docker-compose.yml file in your project folder:
 
 ```yml
@@ -1025,8 +949,7 @@ services:
     environment:
       - APACHE_DOCUMENT_ROOT=/var/www/html
 ```
-
-  
+<br>
 3. Create composer.json
 
 ```json
@@ -1037,23 +960,22 @@ services:
     }
 }
 ```
-
-  
+<br>
 4. Build the image and run a new container
 
 ```shell
 dockder-compose up --build
 ```
-
-  
+<br>
 5. Run composer to read the composer.json file from the current directory, resolve the dependencies and install them into vendor:
 
 ```shell
 docker-compose run --rm app composer install
 ```
-
-  
-6. Create a php page to handle the login, e.g. `index.php`. This one creates a session attribute of an array of the returned claims and then passes the user to an `attributes.php` page where they can be displayed.
+<br>
+6. Create a php page to handle the login, e.g. `index.php`.
+This one creates a session attribute of an array of the returned claims and then passes the user
+to an `attributes.php` page where they can be displayed.
 
 ```php
 <?php
@@ -1097,8 +1019,7 @@ header("Location: ./attributes.php");
 
 ?>
 ```
-
-  
+<br>
 7. Create `.env` file with your OAuth client configuration parameters
 
 ```conf
@@ -1110,9 +1031,10 @@ AUTHORIZATION_SERVER_AUTHORIZE_URL="https://test-auth.eeid.ee/hydra-public/oauth
 AUTHORIZATION_SERVER_ACCESS_TOKEN_URL="https://test-auth.eeid.ee/hydra-public/oauth2/token"
 SCOPE="openid"
 ```
-
-  
-Parameters like `OAUTH_CLIENT_ID`, `OAUTH_CLIENT_SECRET` and `SCOPE` have been defined after configuring the service in the [eeID manager](https://eeid.ee) (see [Getting Started](#getting-started)).   
+<br>
+Parameters like `OAUTH_CLIENT_ID`, `OAUTH_CLIENT_SECRET` and `SCOPE` have been defined after
+configuring the service in the [eeID manager](https://eeid.ee) (see [Getting Started](#getting-started)).
+<br>
 8. Add the `attributes.php` page. E.g:
 
 ```php
@@ -1168,9 +1090,9 @@ Parameters like `OAUTH_CLIENT_ID`, `OAUTH_CLIENT_SECRET` and `SCOPE` have been d
 
 </html>
 ```
-
-  
-9. Go to `http://localhost:8082/index.php` in a browser. You will be sent to an eeID sign-in page. After signing in you will be sent back and then on the attributes page.
+<br>
+9. Go to `http://localhost:8082/index.php` in a browser. You will be sent to an eeID sign-in page.
+After signing in you will be sent back and then on the attributes page.
 
 ![Claims](images/claims.png)
 
@@ -1178,15 +1100,14 @@ Parameters like `OAUTH_CLIENT_ID`, `OAUTH_CLIENT_SECRET` and `SCOPE` have been d
 
 In this example, we will make use of [OmniAuth::OpenIDConnect](https://github.com/omniauth/omniauth_openid_connect) gem, which contains the OpenID Connect (OIDC) strategy for OmniAuth library that standardizes multi-provider authentication for web applications.
 
-**Getting Started**
+<b>Getting Started</b>
 
 Start by generating your Rails application with Bootstrap using ESBuild to build both the JavaScript and CSS files. From the terminal, run the command to do so:
 
 ```shell
 rails new eeid_demo -T -j esbuild --css bootstrap
 ```
-
-  
+<br>
 Create a partial named `_navigation.html.erb` to hold your navigation code. The partial should be located in the `app/views/layouts` directory. Enter the code below into an IDE. It uses Bootstrap to create a navigation bar for your application.
 
 ```erb
@@ -1206,8 +1127,7 @@ Create a partial named `_navigation.html.erb` to hold your navigation code. The 
   </div>
 </nav>
 ```
-
-  
+<br>
 For the navigation to be used, we need to render it in the application layout. Change application layout to look like this:
 
 ```erb
@@ -1236,8 +1156,7 @@ For the navigation to be used, we need to render it in the application layout. C
   </body>
 </html>
 ```
-
-  
+<br>
 In order to display flash messages with the Bootstrap alert styles, extend `application_helper.rb` with the following method:
 
 ```ruby
@@ -1252,15 +1171,13 @@ def flash_class(level)
   flash_classes[level.to_sym]
 end
 ```
-
-  
+<br>
 Generate a `PagesController` with an index action by entering the command below into your terminal.
 
 ```shell
 rails generate controller Pages index
 ```
-
-  
+<br>
 In the index view generated, edit it to look like this:
 
 ```erb
@@ -1268,8 +1185,7 @@ In the index view generated, edit it to look like this:
   <h1>Welcome to eeID Demo!</h1>
 </div>
 ```
-
-  
+<br>
 Open routes file to add our `root_path`:
 
 ```shell
@@ -1279,9 +1195,8 @@ Rails.application.routes.draw do
   root to: 'pages#index'
 end
 ```
-
-  
-**Setting Up OmniAuth Openid Connect**
+<br>
+<b>Setting Up OmniAuth Openid Connect</b>
 
 We need to create a new eeID authenitcation service application. Go to [eeID manager](https://eeid.ee) to create one. Enter all the necessary details:
 
@@ -1301,8 +1216,7 @@ gem 'omniauth', '>=2.0.0'
 gem 'omniauth_openid_connect'
 gem 'omniauth-rails_csrf_protection'
 ```
-
-  
+<br>
 Now create an initializer for OmniAuth in your config/initializers directory. This will hold the configuration for OmniAuth:
 
 ```ruby
@@ -1330,8 +1244,7 @@ Rails.application.config.middleware.use OmniAuth::Builder do
   }
 end
 ```
-
-  
+<br>
 We need to keep all the necesary private data safe as we do not want to push them to a public repository when we commit our code. We will make use of a [special gem](https://github.com/bkeepers/dotenv) for this. Open Gemfile again and add the gem below. Add it to Gemfile like so:
 
 ```ruby
@@ -1342,15 +1255,13 @@ group :development, :test do
   gem 'dotenv-rails'
 ...
 ```
-
-  
+<br>
 To install the gems, run:
 
 ```shell
 bundle install
 ```
-
-  
+<br>
 In the home directory create a file called `.env`.
 
 ```ruby
@@ -1362,8 +1273,7 @@ SECRET="<your-eeid-secret>"
 REDIRECT_URL="http://localhost:3000/auth/eeid/callback"
 SCOPES="openid"
 ```
-
-  
+<br>
 Open `.gitignore` and add the file we just created.
 
 ```ruby
@@ -1372,8 +1282,7 @@ Open `.gitignore` and add the file we just created.
 # Ignore .env used for storing id and secret
 .env
 ```
-
-  
+<br>
 Time to work on our routes. Open up the routes file and add the route below:
 
 ```ruby
@@ -1385,8 +1294,7 @@ Rails.application.routes.draw do
   ...
 end
 ```
-
-  
+<br>
 We need to add the link for eeID sign-in to navigation and to show this link only when the user is not signed in. Open navigation file and change it to look like this:
 
 ```erb
@@ -1411,9 +1319,8 @@ We need to add the link for eeID sign-in to navigation and to show this link onl
   </div>
 </nav>
 ```
-
-  
-**Creating Sessions**
+<br>
+<b>Creating Sessions</b>
 
 We'll need a session controller to handle the logging in of users. Create a file for that in controllers directory. The `create` action helps create a session for users so they can be logged into your application. Without this, users have no means of logging in.
 
@@ -1435,9 +1342,9 @@ class SessionsController < ApplicationController
   end
 end
 ```
-
-  
-We'll need a `current_user` method at this point. This will help us check if a user is logged in or out. Open `app/controllers/application_controller.rb` and add the following:
+<br>
+We'll need a `current_user` method at this point. This will help us check if a user is logged in or out.
+Open `app/controllers/application_controller.rb` and add the following:
 
 ```ruby
 # app/controllers/application_controller.rb
@@ -1452,17 +1359,15 @@ class ApplicationController < ActionController::Base
   ...
 end
 ```
-
-  
-**User Model**
+<br>
+<b>User Model</b>
 
 Now generate a model for Users. Run this command to do so:
 
 ```shell
 rails generate model User provider:string uid:string first_name:string last_name:string token:string
 ```
-
-  
+<br>
 That should generate a migration file that looks like this:
 
 ```ruby
@@ -1480,15 +1385,13 @@ class CreateUsers < ActiveRecord::Migration[7.0]
   end
 end
 ```
-
-  
+<br>
 Now migrate database by running:
 
 ```shell
 rake db:migrate
 ```
-
-  
+<br>
 Open up User model and make it look like this:
 
 ```ruby
@@ -1506,11 +1409,10 @@ class User < ApplicationRecord
   end
 end
 ```
-
-  
+<br>
 The code above stores some information belonging to the user. This includes the `first_name`, `last_name` and `token` of the user.
 
-**Deleting Sessions**
+<b>Deleting Sessions</b>
 
 In our application, we want to provide users the ability to log out. We will need a `destroy` action in `SessionsController` for this to work. Then a link will be added to navigation.
 
@@ -1531,8 +1433,7 @@ class SessionsController < ApplicationController
   ...
 end
 ```
-
-  
+<br>
 Then add this link for logging out to navigation, so our navigation looks like this:
 
 ```erb
@@ -1558,8 +1459,7 @@ Then add this link for logging out to navigation, so our navigation looks like t
   </div>
 </nav>
 ```
-
-  
+<br>
 Open up `config/routes.rb` to update our routes with the action we just created.
 
 ```ruby
@@ -1569,15 +1469,12 @@ Rails.application.routes.draw do
   ...
 end
 ```
-
-  
+<br>
 Start up rails server and point browser to [http://localhost:3000](http://localhost:3000).
 
 ```shell
 bin/dev
 ```
-
-
 
 # Embedded sign-in
 
@@ -1614,15 +1511,13 @@ Both flows can be enabled on the same service at the same time.
 - Its `Client ID` and `Secret`, used from your backend only
 - **Embedded mode enabled** on the service, with your page's origin allowlisted (below)
 
-
-
 ## Enabling embedded mode
 
 In [eeID manager](https://eeid.ee), open your service and edit it:
 
 1. Tick **Enable embedded widget**.
 2. In **Embedded widget allowed origins**, add every origin that will frame the widget, one per
-  line — for example `https://www.example.com`.
+   line — for example `https://www.example.com`.
 3. Save.
 
 Only the listed origins may frame the widget or receive its messages. A page served from any
@@ -1630,27 +1525,30 @@ other origin is refused by the browser, and session creation is rejected.
 
 An origin is a scheme, a host and an optional port — nothing else:
 
-- `https://www.example.com` — correct
-- `https://www.example.com:8443` — correct
-- `https://www.example.com/signin` — rejected, a path is not part of an origin
-- `https://*.example.com` — rejected, wildcards cannot be used to address a browser window
+* `https://www.example.com` — correct
+* `https://www.example.com:8443` — correct
+* `https://www.example.com/signin` — rejected, a path is not part of an origin
+* `https://*.example.com` — rejected, wildcards cannot be used to address a browser window
 
 `http://` is accepted only for local development origins such as `http://localhost:8081`.
 
-Origins are compared exactly. `https://example.com` and `https://www.example.com` are different origins, and so are `http://localhost:8081` and `http://127.0.0.1:8081`.
+<aside class="notice">
+Origins are compared exactly. <code>https://example.com</code> and <code>https://www.example.com</code>
+are different origins, and so are <code>http://localhost:8081</code> and <code>http://127.0.0.1:8081</code>.
+</aside>
 
 ## How it works
 
 Four steps. Two of them are server-to-server calls from your backend, one is the widget in your
 page, and the last is the ordinary OAuth2 token request you already make today.
 
-1. Your backend calls `POST /api/embedded/sessions` with your client credentials and receives
-  a `session_token`.
+1. Your backend calls **`POST /api/embedded/sessions`** with your client credentials and receives
+   a `session_token`.
 2. Your page loads the widget script and renders `<eeid-widget>` with that token. The user picks
-  a method and authenticates inside the iframe.
+   a method and authenticates inside the iframe.
 3. The widget tells your page it succeeded, handing over a single-use `result_token`.
-4. Your backend calls `POST /api/embedded/sessions/{result_token}/redeem` to obtain the
-  OAuth2 `code`, then exchanges it at the [identity token request](#identity-token-request) exactly as in
+4. Your backend calls **`POST /api/embedded/sessions/{result_token}/redeem`** to obtain the
+   OAuth2 `code`, then exchanges it at the [identity token request](#identity-token-request) exactly as in
    the redirect flow.
 
 The browser never talks to the OAuth2 server: eeID performs the authorization request and the
@@ -1694,33 +1592,31 @@ password. **This call must be made from your backend.** Never expose the secret 
 Required parameters:
 
 - `redirect_uri` - one of the redirection URLs registered on the service. The browser is not sent
-there in the embedded flow, but a real authorization request is started with it and the same
-value is presented again at the token request, so it must match exactly.
+  there in the embedded flow, but a real authorization request is started with it and the same
+  value is presented again at the token request, so it must match exactly.
 
 Optional parameters:
 
 - `scope` - authentication scope, defaults to `openid`. Must correspond to the scope selected for
-the service. See [Authentication scope](#authentication-scope)
+  the service. See [Authentication scope](#authentication-scope)
 - `state` - security code against false request attacks. It is returned to you by the redeem call,
-where you verify it. See [Protection](#protection)
+  where you verify it. See [Protection](#protection)
 - `nonce` - unique parameter which helps to prevent replay attacks. Verify it in the ID token
 - `locale` - user interface language: `et`, `en` or `ru`. `ui_locales` is accepted as an alias
 - `return_url` - the page hosting the widget. Required for the authentication methods that must
-leave the iframe — see [Methods that leave the frame](#methods-that-leave-the-frame). Its origin
-must be on the service's allowlist
+  leave the iframe — see [Methods that leave the frame](#methods-that-leave-the-frame). Its origin
+  must be on the service's allowlist
 - `theme` - a JSON object styling the widget, see [Theming](#theming)
 
 Response fields:
 
 - `session_token` - the opaque token the widget is mounted with. It is not a credential of yours
-and is safe to render into the page: it works only from an allowlisted origin
+  and is safe to render into the page: it works only from an allowlisted origin
 - `expires_in` - seconds the session remains valid (600 by default). Create a session when the
-user is about to sign in, not on every page render
+  user is about to sign in, not on every page render
 - `allowed_methods` - the authentication methods the widget will offer, or `null` for all methods
-configured on the service
+  configured on the service
 - `locales` - the languages the widget supports
-
-
 
 ## Embedding the widget
 
@@ -1763,31 +1659,36 @@ need, tracks the iframe height, and re-emits the widget's messages as ordinary D
 Attributes of `<eeid-widget>`:
 
 - `base-url` (required) - `https://auth.eeid.ee`, or `https://test-auth.eeid.ee` for a service in
-the `Test` environment
+  the `Test` environment
 - `session-token` (required) - the token from the create call
 - `height` - initial height, for example `420px`. The widget resizes itself afterwards
 - `theme` - a JSON theme, applied without creating a new session. Changes to it after the widget
-is mounted are applied too, see [Light and dark mode](#light-and-dark-mode)
+  is mounted are applied too, see [Light and dark mode](#light-and-dark-mode)
 - `title` - accessible title of the iframe
 
 Method:
 
 - `setTheme(partial)` - merges and applies a theme at runtime, for example when your page switches
-to dark mode, see [Light and dark mode](#light-and-dark-mode)
+  to dark mode, see [Light and dark mode](#light-and-dark-mode)
 
 Events, dispatched on the element with their data in `detail`:
 
 - `eeid:ready` - the form is loaded
 - `eeid:resize` - the content height changed; the SDK has already applied it
 - `eeid:success` - authentication finished. `detail.resultToken` is the single-use token to redeem,
-`detail.state` is the `state` you supplied
+  `detail.state` is the `state` you supplied
 - `eeid:error` - authentication failed. `detail.error` and `detail.errorDescription` carry the
-OAuth2 error
+  OAuth2 error
 - `eeid:cancel` - the user cancelled
 - `eeid:expand` / `eeid:collapse` - a method asked for the whole viewport (identity verification
-does this). The SDK handles it; listen only if your own layout needs to react
+  does this). The SDK handles it; listen only if your own layout needs to react
 
-On `eeid:success` you must remove or hide the iframe yourself. The widget hands over the result token and then deliberately stops — it never navigates your page, because that decision is yours. If you leave it mounted it keeps showing "Signing you in…", and a completed sign-in looks like it hung.
+<aside class="warning">
+On <code>eeid:success</code> you must remove or hide the iframe yourself. The widget hands over the
+result token and then deliberately stops — it never navigates your page, because that decision is
+yours. If you leave it mounted it keeps showing "Signing you in…", and a completed sign-in looks
+like it hung.
+</aside>
 
 ## Redeeming the result
 
@@ -1882,21 +1783,19 @@ primary colour therefore looks like nothing happened until a method is selected.
 
 ### Theme keys
 
-
-| Key           | Values                                                | Purpose                                                                                    |
-| ------------- | ----------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| `preset`      | `light`, `dark`, `system`, `minimal`, `high-contrast` | A starting point that the rest of the theme is layered over                                |
-| `colorScheme` | `light` (default), `dark`, `system`                   | Light or dark form; `system` follows the user's operating system                           |
-| `density`     | `comfortable` (default), `compact`                    | Overall spacing and control heights                                                        |
-| `color`       | object                                                | Colours, see [Colours](#colours)                                                           |
-| `colorDark`   | object                                                | The same keys as `color`, used when the form is dark                                       |
-| `typography`  | object                                                | Fonts, see [Typography, shape and spacing](#typography-shape-and-spacing)                  |
-| `shape`       | object                                                | Corner radii, borders and shadows                                                          |
-| `spacing`     | object                                                | Gaps and padding                                                                           |
-| `components`  | object                                                | Buttons, inputs, the method list, QR code and spinner, see [Components](#components)       |
-| `layout`      | object                                                | Size and resizing of the form, see [Layout and own stylesheet](#layout-and-own-stylesheet) |
-| `advanced`    | object                                                | `themeCssUrl`, see [Layout and own stylesheet](#layout-and-own-stylesheet)                 |
-
+| Key | Values | Purpose |
+| --- | ------ | ------- |
+| `preset` | `light`, `dark`, `system`, `minimal`, `high-contrast` | A starting point that the rest of the theme is layered over |
+| `colorScheme` | `light` (default), `dark`, `system` | Light or dark form; `system` follows the user's operating system |
+| `density` | `comfortable` (default), `compact` | Overall spacing and control heights |
+| `color` | object | Colours, see [Colours](#colours) |
+| `colorDark` | object | The same keys as `color`, used when the form is dark |
+| `typography` | object | Fonts, see [Typography, shape and spacing](#typography-shape-and-spacing) |
+| `shape` | object | Corner radii, borders and shadows |
+| `spacing` | object | Gaps and padding |
+| `components` | object | Buttons, inputs, the method list, QR code and spinner, see [Components](#components) |
+| `layout` | object | Size and resizing of the form, see [Layout and own stylesheet](#layout-and-own-stylesheet) |
+| `advanced` | object | `themeCssUrl`, see [Layout and own stylesheet](#layout-and-own-stylesheet) |
 
 Presets:
 
@@ -1908,45 +1807,48 @@ Presets:
 Rules for values:
 
 - A size given as a bare number is in pixels: `"radiusButton": 8` is `8px`. A string is used as
-CSS as it is, so `"1rem"`, `"50%"` or `"calc(…)"` also work
+  CSS as it is, so `"1rem"`, `"50%"` or `"calc(…)"` also work
 - Colours are any CSS colour: `#0B5FFF`, `rgb(…)`, `rgba(…)`, `transparent`
 - A theme cannot inject CSS of its own: a value containing `url(…)`, `expression(…)`,
-`javascript:` or `<script` is rejected with `422`, and a value containing `;`, `{`, `}`, `<`, `>`
-or a comment is left out
+  `javascript:` or `<script` is rejected with `422`, and a value containing `;`, `{`, `}`, `<`, `>`
+  or a comment is left out
 - An unknown top-level key, or an invalid `preset`, `colorScheme` or `density`, is rejected with
-`422` when the session is created. An unknown key **inside** a group, for example a misspelt
-`color.primry`, is ignored without an error — check the result in the browser
+  `422` when the session is created. An unknown key **inside** a group, for example a misspelt
+  `color.primry`, is ignored without an error — check the result in the browser
 
-The keys `branding`, `methods`, `consent`, `prefill`, `locale`, `messages` and `version` are reserved: a theme containing them is accepted, but they have no effect yet. Choose the language with the `locale` parameter of the create call, not in the theme.
+<aside class="notice">
+The keys <code>branding</code>, <code>methods</code>, <code>consent</code>, <code>prefill</code>,
+<code>locale</code>, <code>messages</code> and <code>version</code> are reserved: a theme containing
+them is accepted, but they have no effect yet. Choose the language with the <code>locale</code>
+parameter of the create call, not in the theme.
+</aside>
 
 ### Colours
 
-
-| `color` key     | Default (light)         | Default (dark)       | Used for                                  |
-| --------------- | ----------------------- | -------------------- | ----------------------------------------- |
-| `primary`       | `#118bcd`               | same                 | Main buttons, selected states             |
-| `primaryHover`  | `#1175cd`               | same                 | Main button on hover                      |
-| `primaryActive` | `#1175cd`               | same                 | Main button when pressed                  |
-| `onPrimary`     | `#ffffff`               | same                 | Text on main buttons                      |
-| `secondary`     | `#ffffff`               | `#262626`            | Secondary buttons, for example Cancel     |
-| `onSecondary`   | `#6b7280`               | `#d1d5db`            | Text on secondary buttons and method rows |
-| `background`    | `transparent`           | `#171717`            | Background of the whole form              |
-| `surface`       | `#ffffff`               | `#171717`            | Cards and panels inside the form          |
-| `surfaceHover`  | `#f3f4f6`               | `#404040`            | Cards and panels on hover                 |
-| `border`        | `#d1d5db`               | `#404040`            | Borders and dividers                      |
-| `text`          | `#111827`               | `#d1d5db`            | Body text                                 |
-| `textMuted`     | `#6b7280`               | `#9ca3af`            | Hints and secondary text                  |
-| `link`          | `#118bcd`               | same                 | Links                                     |
-| `linkHover`     | `#1198cd`               | same                 | Links on hover                            |
-| `error`         | `#dc2626`               | same                 | Error messages                            |
-| `onError`       | `#ffffff`               | same                 | Text on error backgrounds                 |
-| `success`       | `#16a34a`               | same                 | Success messages                          |
-| `warning`       | `#d97706`               | same                 | Warnings                                  |
-| `info`          | `#2563eb`               | same                 | Informational messages                    |
-| `focusRing`     | `#1198cd`               | same                 | Keyboard focus outline                    |
-| `spinner`       | `#1198cd`               | same                 | Loading spinner                           |
-| `overlay`       | `rgba(17, 24, 39, 0.5)` | `rgba(0, 0, 0, 0.6)` | Backdrop behind dialogs                   |
-
+| `color` key | Default (light) | Default (dark) | Used for |
+| ----------- | --------------- | -------------- | -------- |
+| `primary` | `#118bcd` | same | Main buttons, selected states |
+| `primaryHover` | `#1175cd` | same | Main button on hover |
+| `primaryActive` | `#1175cd` | same | Main button when pressed |
+| `onPrimary` | `#ffffff` | same | Text on main buttons |
+| `secondary` | `#ffffff` | `#262626` | Secondary buttons, for example Cancel |
+| `onSecondary` | `#6b7280` | `#d1d5db` | Text on secondary buttons and method rows |
+| `background` | `transparent` | `#171717` | Background of the whole form |
+| `surface` | `#ffffff` | `#171717` | Cards and panels inside the form |
+| `surfaceHover` | `#f3f4f6` | `#404040` | Cards and panels on hover |
+| `border` | `#d1d5db` | `#404040` | Borders and dividers |
+| `text` | `#111827` | `#d1d5db` | Body text |
+| `textMuted` | `#6b7280` | `#9ca3af` | Hints and secondary text |
+| `link` | `#118bcd` | same | Links |
+| `linkHover` | `#1198cd` | same | Links on hover |
+| `error` | `#dc2626` | same | Error messages |
+| `onError` | `#ffffff` | same | Text on error backgrounds |
+| `success` | `#16a34a` | same | Success messages |
+| `warning` | `#d97706` | same | Warnings |
+| `info` | `#2563eb` | same | Informational messages |
+| `focusRing` | `#1198cd` | same | Keyboard focus outline |
+| `spinner` | `#1198cd` | same | Loading spinner |
+| `overlay` | `rgba(17, 24, 39, 0.5)` | `rgba(0, 0, 0, 0.6)` | Backdrop behind dialogs |
 
 `color` applies to the light form. When the form is dark — `colorScheme: "dark"`, or `system` on a
 device in dark mode — eeID's dark defaults apply instead, and `colorDark` overrides those. So a
@@ -1955,79 +1857,73 @@ theme that sets only `color.primary` keeps eeID's dark palette in dark mode; set
 
 ### Typography, shape and spacing
 
-
-| Key                            | Default              | Used for                                                                                                               |
-| ------------------------------ | -------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `typography.fontFamily`        | system font stack    | All text. The font must already be available on the page inside the widget, for example through `advanced.themeCssUrl` |
-| `typography.fontSizeBase`      | `1rem`               | Base text size                                                                                                         |
-| `typography.fontWeightNormal`  | `400`                | Body text weight                                                                                                       |
-| `typography.fontWeightMedium`  | `500`                | Medium weight, used by buttons                                                                                         |
-| `typography.fontWeightBold`    | `700`                | Bold text                                                                                                              |
-| `typography.lineHeight`        | `1.5`                | Line height                                                                                                            |
-| `typography.letterSpacing`     | `normal`             | Letter spacing                                                                                                         |
-| `typography.headingFontFamily` | same as `fontFamily` | Headings                                                                                                               |
-| `typography.headingFontWeight` | `500`                | Heading weight                                                                                                         |
-| `typography.headingSize`       | `1.125rem`           | Heading size                                                                                                           |
-| `shape.radius`                 | `6px`                | General corner radius                                                                                                  |
-| `shape.radiusButton`           | `6px`                | Button corners                                                                                                         |
-| `shape.radiusInput`            | `6px`                | Input corners                                                                                                          |
-| `shape.radiusCard`             | `12px`               | Card corners                                                                                                           |
-| `shape.borderWidth`            | `1px`                | Border width                                                                                                           |
-| `shape.shadow`                 | subtle               | Shadow of cards and controls; `none` removes it                                                                        |
-| `shape.shadowFocus`            | blue glow            | Shadow around a focused control                                                                                        |
-| `spacing.unit`                 | `4px`                | Base unit the other spacings derive from                                                                               |
-| `spacing.sectionGap`           | 4 units              | Space between sections                                                                                                 |
-| `spacing.controlGap`           | 2 units              | Space between controls                                                                                                 |
-| `spacing.contentPadding`       | 4 units              | Padding around the whole form                                                                                          |
-
+| Key | Default | Used for |
+| --- | ------- | -------- |
+| `typography.fontFamily` | system font stack | All text. The font must already be available on the page inside the widget, for example through `advanced.themeCssUrl` |
+| `typography.fontSizeBase` | `1rem` | Base text size |
+| `typography.fontWeightNormal` | `400` | Body text weight |
+| `typography.fontWeightMedium` | `500` | Medium weight, used by buttons |
+| `typography.fontWeightBold` | `700` | Bold text |
+| `typography.lineHeight` | `1.5` | Line height |
+| `typography.letterSpacing` | `normal` | Letter spacing |
+| `typography.headingFontFamily` | same as `fontFamily` | Headings |
+| `typography.headingFontWeight` | `500` | Heading weight |
+| `typography.headingSize` | `1.125rem` | Heading size |
+| `shape.radius` | `6px` | General corner radius |
+| `shape.radiusButton` | `6px` | Button corners |
+| `shape.radiusInput` | `6px` | Input corners |
+| `shape.radiusCard` | `12px` | Card corners |
+| `shape.borderWidth` | `1px` | Border width |
+| `shape.shadow` | subtle | Shadow of cards and controls; `none` removes it |
+| `shape.shadowFocus` | blue glow | Shadow around a focused control |
+| `spacing.unit` | `4px` | Base unit the other spacings derive from |
+| `spacing.sectionGap` | 4 units | Space between sections |
+| `spacing.controlGap` | 2 units | Space between controls |
+| `spacing.contentPadding` | 4 units | Padding around the whole form |
 
 `density: "compact"` sets `spacing.unit` to `3px`, button and input heights to `38px` and method
 rows to `40px`. Values you set yourself take precedence over the density.
 
 ### Components
 
-
-| Key                                        | Default                     | Used for                                        |
-| ------------------------------------------ | --------------------------- | ----------------------------------------------- |
-| `components.button.variant`                | `fill`                      | Main button style: `fill`, `outline` or `ghost` |
-| `components.button.height`                 | `40px`                      | Button height                                   |
-| `components.button.paddingX`               | `16px`                      | Horizontal button padding                       |
-| `components.button.fontWeight`             | `500`                       | Button text weight                              |
-| `components.button.textTransform`          | `none`                      | For example `uppercase`                         |
-| `components.input.height`                  | `40px`                      | Input height                                    |
-| `components.input.paddingX`                | `12px`                      | Horizontal input padding                        |
-| `components.input.borderWidth`             | `1px`                       | Input border width                              |
-| `components.input.background`              | white (dark: `#262626`)     | Input background                                |
-| `components.methodList.layout`             | `list`                      | `list`, or `grid` to show methods as tiles      |
-| `components.methodList.columns`            | `1`                         | Number of columns in the `grid` layout          |
-| `components.methodList.showIcons`          | `true`                      | `false` hides the method logos                  |
-| `components.methodList.rowHeight`          | `44px`                      | Height of a method row                          |
-| `components.methodList.rowRadius`          | `6px`                       | Corners of a method row                         |
-| `components.methodList.rowBackground`      | `#f9fafb` (dark: `#262626`) | Method row background                           |
-| `components.methodList.rowHoverBackground` | `#f3f4f6` (dark: `#404040`) | Method row on hover                             |
-| `components.methodList.iconSize`           | `28px`                      | Size of the method logos                        |
-| `components.qr.size`                       | `200px`                     | QR code size                                    |
-| `components.qr.background`                 | `#ffffff`                   | QR code background                              |
-| `components.qr.foreground`                 | `#000000`                   | QR code modules                                 |
-| `components.spinner.size`                  | `24px`                      | Loading spinner size                            |
-| `components.spinner.color`                 | same as `color.spinner`     | Spinner colour                                  |
-| `components.spinner.trackColor`            | same as `color.border`      | Spinner track                                   |
-
+| Key | Default | Used for |
+| --- | ------- | -------- |
+| `components.button.variant` | `fill` | Main button style: `fill`, `outline` or `ghost` |
+| `components.button.height` | `40px` | Button height |
+| `components.button.paddingX` | `16px` | Horizontal button padding |
+| `components.button.fontWeight` | `500` | Button text weight |
+| `components.button.textTransform` | `none` | For example `uppercase` |
+| `components.input.height` | `40px` | Input height |
+| `components.input.paddingX` | `12px` | Horizontal input padding |
+| `components.input.borderWidth` | `1px` | Input border width |
+| `components.input.background` | white (dark: `#262626`) | Input background |
+| `components.methodList.layout` | `list` | `list`, or `grid` to show methods as tiles |
+| `components.methodList.columns` | `1` | Number of columns in the `grid` layout |
+| `components.methodList.showIcons` | `true` | `false` hides the method logos |
+| `components.methodList.rowHeight` | `44px` | Height of a method row |
+| `components.methodList.rowRadius` | `6px` | Corners of a method row |
+| `components.methodList.rowBackground` | `#f9fafb` (dark: `#262626`) | Method row background |
+| `components.methodList.rowHoverBackground` | `#f3f4f6` (dark: `#404040`) | Method row on hover |
+| `components.methodList.iconSize` | `28px` | Size of the method logos |
+| `components.qr.size` | `200px` | QR code size |
+| `components.qr.background` | `#ffffff` | QR code background |
+| `components.qr.foreground` | `#000000` | QR code modules |
+| `components.spinner.size` | `24px` | Loading spinner size |
+| `components.spinner.color` | same as `color.spinner` | Spinner colour |
+| `components.spinner.trackColor` | same as `color.border` | Spinner track |
 
 Keep enough contrast between `components.qr.foreground` and `components.qr.background`: a
 low-contrast QR code may not scan.
 
 ### Layout and own stylesheet
 
-
-| Key                    | Default | Used for                                                                                  |
-| ---------------------- | ------- | ----------------------------------------------------------------------------------------- |
-| `layout.width`         | `100%`  | Width of the form inside the iframe                                                       |
-| `layout.maxWidth`      | `420px` | Maximum width of the form                                                                 |
-| `layout.minHeight`     | `0px`   | Minimum height of the form                                                                |
-| `layout.autoResize`    | `true`  | `false` stops the widget from resizing the iframe to its content; set the height yourself |
-| `advanced.themeCssUrl` | none    | URL of one extra stylesheet loaded inside the widget                                      |
-
+| Key | Default | Used for |
+| --- | ------- | -------- |
+| `layout.width` | `100%` | Width of the form inside the iframe |
+| `layout.maxWidth` | `420px` | Maximum width of the form |
+| `layout.minHeight` | `0px` | Minimum height of the form |
+| `layout.autoResize` | `true` | `false` stops the widget from resizing the iframe to its content; set the height yourself |
+| `advanced.themeCssUrl` | none | URL of one extra stylesheet loaded inside the widget |
 
 `advanced.themeCssUrl` is for what the keys above cannot express, such as loading a web font. It
 must be served from an origin that is already on the service's allowlist; otherwise it is left out
@@ -2061,9 +1957,9 @@ even halfway through, for example while a Smart-ID verification code is on scree
 There are two equivalent ways to do it:
 
 - `setTheme({ colorScheme })` - merges into the runtime theme, so other values you set at runtime
-are kept
+  are kept
 - the `theme` attribute - replaces the runtime theme with the JSON you set. Removing the attribute
-clears it; a value that is not valid JSON is ignored and the current theme stays
+  clears it; a value that is not valid JSON is ignored and the current theme stays
 
 Either one is layered over the theme the session was created with, so a session theme that sets
 your brand colours keeps them when only `colorScheme` changes at runtime.
@@ -2080,17 +1976,15 @@ toggle that does exactly this.
 
 ## Errors
 
-
-| Status                     | Meaning                                                                             |
-| -------------------------- | ----------------------------------------------------------------------------------- |
-| `400 Bad Request`          | A parameter is invalid, for example a `return_url` whose origin is not allowlisted  |
-| `401 Unauthorized`         | The client id or secret is wrong, or the service belongs to a different environment |
-| `403 Forbidden`            | Embedded mode is not enabled for this client, or no valid origin is allowlisted     |
-| `410 Gone`                 | The result token is invalid, already redeemed, or expired                           |
-| `422 Unprocessable Entity` | The theme did not validate, or a required parameter is missing                      |
-| `429 Too Many Requests`    | Rate limited, see below. `Retry-After` gives the seconds to wait                    |
-| `502 Bad Gateway`          | eeID could not reach its authorization server. Retry later                          |
-
+| Status | Meaning |
+| ------ | ------- |
+| `400 Bad Request` | A parameter is invalid, for example a `return_url` whose origin is not allowlisted |
+| `401 Unauthorized` | The client id or secret is wrong, or the service belongs to a different environment |
+| `403 Forbidden` | Embedded mode is not enabled for this client, or no valid origin is allowlisted |
+| `410 Gone` | The result token is invalid, already redeemed, or expired |
+| `422 Unprocessable Entity` | The theme did not validate, or a required parameter is missing |
+| `429 Too Many Requests` | Rate limited, see below. `Retry-After` gives the seconds to wait |
+| `502 Bad Gateway` | eeID could not reach its authorization server. Retry later |
 
 Errors that happen *during* authentication reach your page as an `eeid:error` event rather than as
 a status code — the session was created successfully, the authentication itself failed.
@@ -2145,82 +2039,73 @@ The eeID Identification Service allows organizations to create identification re
 - **User-Friendly Interface**: The [eeID manager](https://eeid.ee) offers a no-code solution for clients to create identification requests easily.
 - **Real-Time Notifications**: Clients can receive updates on the status of identification requests through webhooks. The completion webhook fires after successful authentication, regardless of whether claims matched.
 
-
-
 ## Getting Started
 
 To begin using the eeID Identification Service, follow these steps:
 
 1. **Sign Up**: Create an account on the [eeID Manager](https://eeid.ee).
 2. **Create a Service**:
-  - Navigate to the `Services` section in the eeID Manager.
-  - Click on `+ Create New Service`, select `Identification` type and fill in the required details, see [Creating a new service](#creating-a-new-service).
+   - Navigate to the `Services` section in the eeID Manager.
+   - Click on `+ Create New Service`, select `Identification` type and fill in the required details, see [Creating a new service](#creating-a-new-service).
 3. **Submit the service for approval**
-
-
 
 ## Example Workflow
 
 1. **View Identification Requests**:
-  - Go to the identification service show page. Click the button **"View Identification Requests"** to see existing requests if any.
+   - Go to the identification service show page. Click the button **"View Identification Requests"** to see existing requests if any. 
 2. **Create a New Request**:
-  - Click the button **"Create New Request"**. A form will appear prompting you to enter the necessary claims:
+   - Click the button **"Create New Request"**. A form will appear prompting you to enter the necessary claims:
   ![New Identification Request](images/new_identification_form.png)
 3. **Enter Claims** (comparison or discovery):
-  - `claims_required` must contain at least one supported claim type (`sub`, `name`, `birthdate`, or `country`). You can use either **comparison mode** or **discovery mode**:
-  - **Comparison mode** — provide at least one claim with a non-empty value. eeID compares these against the authenticated user's identity and records the outcome, but a mismatch does not block completion:
-    - **sub**: The unique identifier (subject) for the end-user. The value can be either the national ID number or the document number, and must start with the two-letter country code (e.g., `EE12345678901` or `EEAB1234567`).
-    - **name**: The end-user's full name.
-    - **birthdate**: The end-user's date of birth, in YYYY-MM-DD format.
-    - **country**: The end-user's country, in ISO 3166-1 Alpha-2 format.
-  - **Discovery mode** — when you do not know the end-user's details upfront, include one or more supported claim types with empty values (or omit the `value` field). eeID authenticates the user and returns their identity in `result` without comparing against expected values. `claims_matched` is `true` because no values were provided for comparison. Example: `[{"type": "sub", "value": ""}]`.
-  - Additionally, enter a **reference**:
-  This reference serves as an identifier in the system of the calling service and will be included in the result if present.
-  - Enter identification **reason**: 
-  Provide a clear explanation of why you are requesting identification. This reason will be displayed to the end-user on the identification form, helping them understand the purpose of the identification request. It is recommended to provide a concise and transparent reason to build trust with the end-user.
+   - `claims_required` must contain at least one supported claim type (`sub`, `name`, `birthdate`, or `country`). You can use either **comparison mode** or **discovery mode**:
+   - **Comparison mode** — provide at least one claim with a non-empty value. eeID compares these against the authenticated user's identity and records the outcome, but a mismatch does not block completion:
+     - **sub**: The unique identifier (subject) for the end-user. The value can be either the national ID number or the document number, and must start with the two-letter country code (e.g., `EE12345678901` or `EEAB1234567`).
+     - **name**: The end-user's full name.
+     - **birthdate**: The end-user's date of birth, in YYYY-MM-DD format.
+     - **country**: The end-user's country, in ISO 3166-1 Alpha-2 format.
+   - **Discovery mode** — when you do not know the end-user's details upfront, include one or more supported claim types with empty values (or omit the `value` field). eeID authenticates the user and returns their identity in `result` without comparing against expected values. `claims_matched` is `true` because no values were provided for comparison. Example: `[{"type": "sub", "value": ""}]`.
+   - Additionally, enter a **reference**:
+     This reference serves as an identifier in the system of the calling service and will be included in the result if present.
+   - Enter identification **reason**: 
+     Provide a clear explanation of why you are requesting identification. This reason will be displayed to the end-user on the identification form, helping them understand the purpose of the identification request. It is recommended to provide a concise and transparent reason to build trust with the end-user.
+    
 4. **Submit the Request**:
-  - Once all required data is entered, submit the form to create a new identification request.
-  - The system generates a new identification request and provides a unique link for the end-user:
+   - Once all required data is entered, submit the form to create a new identification request.
+   - The system generates a new identification request and provides a unique link for the end-user:
    ![Identification Request](images/identification_request.png)
 5. **Send the Link to the End-User**:
-  - It is your responsibility to send the generated link to the end-user for verification.
-  - You can add a `ui_locales` parameter to the link in order to change the UI language. The supported languages are `ru` (Russian), `et` (Estonian), and `en` (English). For example, to change the UI language to Russian, add `?ui_locales=ru` to the end of the link.
-  - You can also add a `country` parameter to preselect the country on the eeID authentication page. Use an ISO 3166-1 alpha-2 country code, for example `EE`, `LV`, `LT`, `SE`. If you need to use both parameters, append them together, for example `?ui_locales=et&country=LV`.
+   - It is your responsibility to send the generated link to the end-user for verification.
+   - You can add a `ui_locales` parameter to the link in order to change the UI language. The supported languages are `ru` (Russian), `et` (Estonian), and `en` (English). For example, to change the UI language to Russian, add `?ui_locales=ru` to the end of the link.
+   - You can also add a `country` parameter to preselect the country on the eeID authentication page. Use an ISO 3166-1 alpha-2 country code, for example `EE`, `LV`, `LT`, `SE`. If you need to use both parameters, append them together, for example `?ui_locales=et&country=LV`.
 6. **Verification Process**:
-  - The end-user follows the link to complete the verification process with eeID.
-  - The identification request is marked as **completed** once the end-user successfully authenticates. **Completed means authentication succeeded**, not necessarily that all claims matched. Check `claims_matched` on the request (via the API or eeID manager) to see whether the authenticated data matched your expectations.
-  - The end-user sees a success message when authentication succeeds, even if claims did not match.
-  - An email will be sent to the identification service contact email. If a secure webhook URL was provided, the service will send a POST request once the proof of identity document is ready. Both the email and webhook are sent for matched and mismatched requests alike.
+   - The end-user follows the link to complete the verification process with eeID.
+   - The identification request is marked as **completed** once the end-user successfully authenticates. **Completed means authentication succeeded**, not necessarily that all claims matched. Check `claims_matched` on the request (via the API or eeID manager) to see whether the authenticated data matched your expectations.
+   - The end-user sees a success message when authentication succeeds, even if claims did not match.
+   - An email will be sent to the identification service contact email. If a secure webhook URL was provided, the service will send a POST request once the proof of identity document is ready. Both the email and webhook are sent for matched and mismatched requests alike.
 7. **Handling Aborted and Mismatched Requests**:
-  - If the end-user aborts the flow **before** authenticating, the status of the identification request remains **pending**. The end-user can follow the link again to complete authentication at a later time.
-  - After the first successful authentication, the identification link **expires** — the end-user cannot use the same link to retry, including to "fix" a claims mismatch.
-  - If claims did not match, your service should review the authenticated `result` and proof of identity, then approve, reject, or send a new identification request as your business rules require.
-  - The generated link is valid for **7 days** while the request is still pending. If authentication is not completed within this time frame, the identification request will expire.
-
-
+   - If the end-user aborts the flow **before** authenticating, the status of the identification request remains **pending**. The end-user can follow the link again to complete authentication at a later time.
+   - After the first successful authentication, the identification link **expires** — the end-user cannot use the same link to retry, including to "fix" a claims mismatch.
+   - If claims did not match, your service should review the authenticated `result` and proof of identity, then approve, reject, or send a new identification request as your business rules require.
+   - The generated link is valid for **7 days** while the request is still pending. If authentication is not completed within this time frame, the identification request will expire.
 
 ## Claims comparison and business match
 
 eeID separates **authentication** (did the user prove their identity?) from **business match** (does the authenticated data match what you expected?).
 
-
-| Outcome                                         | Request status                       | End-user experience                         | POI / webhook | Your next step                                                                        |
-| ----------------------------------------------- | ------------------------------------ | ------------------------------------------- | ------------- | ------------------------------------------------------------------------------------- |
-| Discovery mode (no claim values provided)       | `completed`, `claims_matched: true`  | Success                                     | Delivered     | Use `result` to identify the authenticated user                                       |
-| Authentication succeeded, claims matched        | `completed`, `claims_matched: true`  | Success                                     | Delivered     | Auto-approve or apply your own checks                                                 |
-| Authentication succeeded, claims mismatched     | `completed`, `claims_matched: false` | Success                                     | Delivered     | Review `result`, `mismatched_claims`, and POI; approve, reject, or send a new request |
-| Authentication not completed                    | `pending`                            | Can retry via the same link (within 7 days) | Not sent      | Wait for the user or expire the request                                               |
-| Authentication failed (policy, technical error) | `pending` or error                   | Failure shown to user                       | Not sent      | Investigate or send a new request                                                     |
-
+| Outcome | Request status | End-user experience | POI / webhook | Your next step |
+| ------- | -------------- | ------------------- | ------------- | -------------- |
+| Discovery mode (no claim values provided) | `completed`, `claims_matched: true` | Success | Delivered | Use `result` to identify the authenticated user |
+| Authentication succeeded, claims matched | `completed`, `claims_matched: true` | Success | Delivered | Auto-approve or apply your own checks |
+| Authentication succeeded, claims mismatched | `completed`, `claims_matched: false` | Success | Delivered | Review `result`, `mismatched_claims`, and POI; approve, reject, or send a new request |
+| Authentication not completed | `pending` | Can retry via the same link (within 7 days) | Not sent | Wait for the user or expire the request |
+| Authentication failed (policy, technical error) | `pending` or error | Failure shown to user | Not sent | Investigate or send a new request |
 
 When retrieving a completed identification request via the API, the following fields describe the comparison outcome:
 
-- `claims_matched` (`true` / `false`) — whether all non-blank required claims matched. `true` in discovery mode (no values to compare) as well as when all provided values matched.
-- `mismatched_claims` — per-claim expected vs actual values when `claims_matched` is `false`.
-- `claims_comparison_errors` — human-readable comparison messages.
-- `result` — the authenticated user's identity data (always present on completed requests).
-
-
+- **`claims_matched`** (`true` / `false`) — whether all non-blank required claims matched. `true` in discovery mode (no values to compare) as well as when all provided values matched.
+- **`mismatched_claims`** — per-claim expected vs actual values when `claims_matched` is `false`.
+- **`claims_comparison_errors`** — human-readable comparison messages.
+- **`result`** — the authenticated user's identity data (always present on completed requests).
 
 ## Identification Requests API
 
@@ -2232,12 +2117,9 @@ In addition to the no-code solution provided by the [eeID manager](https://eeid.
 - **Retrieve Identification Requests**: Access existing identification requests to check their status, comparison outcome (`claims_matched`, `mismatched_claims`, `claims_comparison_errors`), or retrieve detailed information including the authenticated `result`. This feature enables applications to monitor the progress of requests and respond accordingly.
 - **Proof of Identity Request**: Retrieve the proof of identity document in PDF format for a specific identification request. This feature is essential for applications that require access to verified identity documents for further processing or record-keeping.
 - **Authorization**: The requests must be authenticated using a valid access token. Ensure that the token is included in the request header as follows:
-
 ```
 Authorization: Bearer {access_token}
 ```
-
-
 
 ### API Documentation
 
@@ -2245,7 +2127,7 @@ Comprehensive API documentation is available for the eeID Identification Service
 
 For additional testing, the API is also available in Postman. You can explore the available endpoints, request parameters, and response formats directly in the Postman collection:
 
-![Run In Postman](https://run.pstmn.io/button.svg)
+[<img src="https://run.pstmn.io/button.svg" alt="Run In Postman" style="width: 128px; height: 32px;">](https://www.postman.com/internetee/public/collection/mtlpwug/eeid-identification-api-v1-0?action=share&creator=37760758)
 
 # eeID Signing
 
@@ -2258,11 +2140,15 @@ A qualified signature is legally equivalent to a handwritten one across the EU
 signing key under the signer's sole control can produce one, which is why signing is offered with
 Smart-ID, Mobile-ID and the ID card, and not with every method eeID can authenticate.
 
-The hosted page signs with **Smart-ID**, **Mobile-ID** and the **ID card**. **Smart-ID+ cannot be configured for signing** — see [Which methods are offered](#which-methods-are-offered).
+<aside class="notice">
+The hosted page signs with <strong>Smart-ID</strong>, <strong>Mobile-ID</strong> and the
+<strong>ID card</strong>. <strong>Smart-ID+ cannot be configured for signing</strong> — see
+<a href="#which-methods-are-offered">Which methods are offered</a>.
+</aside>
 
 Your backend creates a signing and sends the signer to a page eeID hosts, or drives its own
 interface and uses eeID only to build the container. Either way you authenticate with the
-`Client ID` **and** `Secret` **of a signing service** over HTTP Basic — there is no separate token
+**`Client ID` and `Secret` of a signing service** over HTTP Basic — there is no separate token
 step.
 
 ## Should you use it?
@@ -2280,12 +2166,15 @@ Both are the same API and the same signing, and a service may use either at any 
 ## Requirements
 
 - A registered and approved service of type **Signing** — see
-[Setting up a signing service](#setting-up-a-signing-service)
+  [Setting up a signing service](#setting-up-a-signing-service)
 - Its `Client ID` and `Secret`, used from your backend only
 - At least one signing method — Smart-ID, Mobile-ID or the ID card — selected on the service
 - At least one signing redirect URI registered on the service
 
-Signing is priced per completed signature and per method, separately from authentication. A signing that the signer abandons or refuses is not charged. See [Billing](#billing).
+<aside class="notice">
+Signing is priced per completed signature and per method, separately from authentication. A
+signing that the signer abandons or refuses is not charged. See [Billing](#billing).
+</aside>
 
 ## Setting up a signing service
 
@@ -2304,9 +2193,9 @@ In [eeID manager](https://eeid.ee), [create a new service](#creating-a-new-servi
 1. Choose **Signing** as the **Type**. The form narrows to what signing reads.
 2. Choose the **Environment** — `Test` is free.
 3. In **Signing methods**, pick the methods a signer may use, per country. Only Smart-ID,
-  Mobile-ID and the ID card are offered, because only they can sign.
+   Mobile-ID and the ID card are offered, because only they can sign.
 4. In **Signing redirect URIs**, add every address a signer may be returned to, one per line. At
-  least one is required.
+   least one is required.
 5. Tick **Allow several signatures on one document** only if you need it — see below.
 6. Submit the service for approval.
 
@@ -2323,29 +2212,36 @@ being used to reach somewhere else. `http` addresses are accepted, for local dev
 `https` for anything else.
 
 **Several signatures on one document is off unless you ask for it.** Without it,
-`[container](#adding-a-signature-to-a-signed-container)` is refused with `403`. It is a separate
+[`container`](#adding-a-signature-to-a-signed-container) is refused with `403`. It is a separate
 switch because a document that collects signatures from several people raises a question eeID
 cannot yet answer: a signer's identity code sits inside their signature, which shares a container
 with everyone else's, so one person asking to be erased cannot be fully honoured without
 destroying the other signers' only proof that they signed. A service signing with one signer is
 not exposed to that and does not have to wait for it to be settled.
 
-Decide this **before a document's first signature**. A service that collects one signature per document drops its copy of the documents as soon as the container exists, so switching the setting on afterwards does not make an already signed document countersignable: eeID no longer holds the bytes to build the next container from, and a further round on it is refused with `400`. Switching it off again does not drop documents already kept for signed documents; they go with the container, a day after the last signature.
+<aside class="warning">
+Decide this <strong>before a document's first signature</strong>. A service that collects one
+signature per document drops its copy of the documents as soon as the container exists, so
+switching the setting on afterwards does not make an already signed document countersignable:
+eeID no longer holds the bytes to build the next container from, and a further round on it is
+refused with <code>400</code>. Switching it off again does not drop documents already kept for
+signed documents; they go with the container, a day after the last signature.
+</aside>
 
 ## How it works
 
 Four steps, and only the second one involves a browser.
 
-1. Your backend calls `POST /api/signing/sessions` with the document, and receives a
-  `signing_uuid` and a `sign_url`.
+1. Your backend calls **`POST /api/signing/sessions`** with the document, and receives a
+   `signing_uuid` and a `sign_url`.
 2. You send the signer to `sign_url`. eeID shows them the document, asks them to confirm it, and
-  takes them through their signing method.
+   takes them through their signing method.
 3. eeID tells your server what happened — through your `postback_url`, or when you ask
-  `GET /api/signing/sessions/{signing_uuid}`.
+   **`GET /api/signing/sessions/{signing_uuid}`**.
 4. You collect the container from
-  `GET /api/signing/sessions/{signing_uuid}/container`.
+   **`GET /api/signing/sessions/{signing_uuid}/container`**.
 
-**Keep the** `signing_uuid`**.** It is your handle on the signing and it outlives the signer's
+**Keep the `signing_uuid`.** It is your handle on the signing and it outlives the signer's
 session. The `session_token` inside `sign_url` is the *signer's* capability: it opens the signing
 page and the signed document, it expires with their session, and it should not appear in your
 logs or your URLs.
@@ -2356,22 +2252,20 @@ The whole surface. Every endpoint is authenticated with HTTP Basic using your si
 `Client ID` and `Secret`, takes and returns JSON unless noted, and is scoped to your own service
 — a `signing_uuid` belonging to another service answers *not found*.
 
-
-|            | Endpoint                               | What it does                                                                                                                                                                                                               |
-| ---------- | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **POST**   | `/api/signing/sessions`                | [Creates a signing](#creating-a-signing). Documents as bytes or digests, or a [container to add a signature to](#adding-a-signature-to-a-signed-container). Answers `201` with `signing_uuid`, `session_token`, `sign_url` |
-| **GET**    | `/api/signing/sessions/{id}`           | [What happened to it](#asking) — `status`, `signatures`, `documents`, `container_hash`, `signer_can_retry`, `purged_at`, `erased_at`                                                                                       |
-| **GET**    | `/api/signing/sessions/{id}/container` | [The signed ASiC-E](#collecting-the-signed-document), as `application/vnd.etsi.asic-e+zip`. In hash-only ingest, the hashcode container to merge into. `404` while there is none                                           |
-| **DELETE** | `/api/signing/sessions/{id}`           | [Purges the content](#purging-and-erasing) — documents and container; who signed stays. `signer_id_code` or `erase_signers` erases instead. Cannot be undone                                                               |
-| **POST**   | `/api/signing/sessions/{id}/prepare`   | [Headless](#signing-without-the-hosted-page): send the certificate, receive the digest to sign                                                                                                                             |
-| **POST**   | `/api/signing/sessions/{id}/sign`      | [Headless](#signing-without-the-hosted-page): send the signature value, receive the container                                                                                                                              |
-| **POST**   | *your* `postback_url`                  | [What eeID sends you](#learning-the-outcome) from the hosted page: `signer_signed`, `signing_completed`, `signing_failed`                                                                                                  |
-
+| | Endpoint | What it does |
+| --- | --- | --- |
+| **POST** | `/api/signing/sessions` | [Creates a signing](#creating-a-signing). Documents as bytes or digests, or a [container to add a signature to](#adding-a-signature-to-a-signed-container). Answers `201` with `signing_uuid`, `session_token`, `sign_url` |
+| **GET** | `/api/signing/sessions/{id}` | [What happened to it](#asking) — `status`, `signatures`, `documents`, `container_hash`, `signer_can_retry`, `purged_at`, `erased_at` |
+| **GET** | `/api/signing/sessions/{id}/container` | [The signed ASiC-E](#collecting-the-signed-document), as `application/vnd.etsi.asic-e+zip`. In hash-only ingest, the hashcode container to merge into. `404` while there is none |
+| **DELETE** | `/api/signing/sessions/{id}` | [Purges the content](#purging-and-erasing) — documents and container; who signed stays. `signer_id_code` or `erase_signers` erases instead. Cannot be undone |
+| **POST** | `/api/signing/sessions/{id}/prepare` | [Headless](#signing-without-the-hosted-page): send the certificate, receive the digest to sign |
+| **POST** | `/api/signing/sessions/{id}/sign` | [Headless](#signing-without-the-hosted-page): send the signature value, receive the container |
+| **POST** | *your `postback_url`* | [What eeID sends you](#learning-the-outcome) from the hosted page: `signer_signed`, `signing_completed`, `signing_failed` |
 
 `{id}` is always the `signing_uuid` from the create response, never the `session_token`.
 
-Two things this table cannot show, and both catch people out: **there is no** `signing_method`
-**parameter** on create — the service's configuration and the signer decide ([why](#which-methods-are-offered))
+Two things this table cannot show, and both catch people out: **there is no `signing_method`
+parameter** on create — the service's configuration and the signer decide ([why](#which-methods-are-offered))
 — and the browser-facing `sign_url` is not part of this API. Your backend never calls it; the
 signer's browser does.
 
@@ -2411,18 +2305,16 @@ curl -X POST https://auth.eeid.ee/api/signing/sessions \
 }
 ```
 
-
-| Parameter      | Required                                  | Description                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| -------------- | ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `documents`    | yes, unless `container` or `signing_uuid` | At most 10, at most 5 MB each. Not together with `container` or `signing_uuid`. See below                                                                                                                                                                                                                                                                                                                                                       |
-| `container`    | instead of `documents`                    | A signed ASiC-E, Base64-encoded, to [add a signature to](#adding-a-signature-to-a-signed-container). At most 50 MB                                                                                                                                                                                                                                                                                                                              |
-| `signing_uuid` | instead of `documents`                    | A signing eeID already holds. Starts a new round on it — no documents, because eeID kept them. Use it when a round ended without a signature: re-uploading the same bytes makes a second signing record of the same document. Only while eeID still holds the documents — see [Retention](#retention)                                                                                                                                           |
-| `purpose`      | no                                        | What the signature is for. Shown on the signing page **and**, for Smart-ID and Mobile-ID, on the signer's phone as "Sign *document* — *purpose*". The phone shortens it — Mobile-ID shows about 40 characters — so put what matters first. Not shown for the ID card                                                                                                                                                                            |
-| `signer`       | no                                        | Who is expected to sign: `id_code`, `country_code`, `name`, `document_number`. With a Smart-ID `document_number` the signer is not asked to identify themselves and their device is prompted once instead of twice; `country_code` preselects the country on the signing page. `id_code` does not fill in the form — the signer types their own. It is a hint, not a restriction — the record names whoever the signing certificate says signed |
-| `locale`       | no                                        | Which language the signing page opens in: `et`, `en` or `ru`. `ui_locales` is accepted as an alias, and of a comma-separated list the first entry is used, so an OIDC `ui_locales` string passes through unchanged. An unrecognised value is ignored rather than refused, and the signer can always switch language on the page. Adding `?lang=et` to `sign_url` does the same                                                                  |
-| `redirect_uri` | no                                        | Where the signer goes when they leave the result page. Must be one of the service's signing redirect URIs                                                                                                                                                                                                                                                                                                                                       |
-| `postback_url` | no                                        | Where eeID tells your server what happened. Must be an absolute `http(s)` URL whose host resolves to a public address; use `https`                                                                                                                                                                                                                                                                                                              |
-
+| Parameter | Required | Description |
+| --------- | -------- | ----------- |
+| `documents` | yes, unless `container` or `signing_uuid` | At most 10, at most 5 MB each. Not together with `container` or `signing_uuid`. See below |
+| `container` | instead of `documents` | A signed ASiC-E, Base64-encoded, to [add a signature to](#adding-a-signature-to-a-signed-container). At most 50 MB |
+| `signing_uuid` | instead of `documents` | A signing eeID already holds. Starts a new round on it — no documents, because eeID kept them. Use it when a round ended without a signature: re-uploading the same bytes makes a second signing record of the same document. Only while eeID still holds the documents — see [Retention](#retention) |
+| `purpose` | no | What the signature is for. Shown on the signing page **and**, for Smart-ID and Mobile-ID, on the signer's phone as "Sign *document* — *purpose*". The phone shortens it — Mobile-ID shows about 40 characters — so put what matters first. Not shown for the ID card |
+| `signer` | no | Who is expected to sign: `id_code`, `country_code`, `name`, `document_number`. With a Smart-ID `document_number` the signer is not asked to identify themselves and their device is prompted once instead of twice; `country_code` preselects the country on the signing page. `id_code` does not fill in the form — the signer types their own. It is a hint, not a restriction — the record names whoever the signing certificate says signed |
+| `locale` | no | Which language the signing page opens in: `et`, `en` or `ru`. `ui_locales` is accepted as an alias, and of a comma-separated list the first entry is used, so an OIDC `ui_locales` string passes through unchanged. An unrecognised value is ignored rather than refused, and the signer can always switch language on the page. Adding `?lang=et` to `sign_url` does the same |
+| `redirect_uri` | no | Where the signer goes when they leave the result page. Must be one of the service's signing redirect URIs |
+| `postback_url` | no | Where eeID tells your server what happened. Must be an absolute `http(s)` URL whose host resolves to a public address; use `https` |
 
 `sign_url` and `session_token` are good for `expires_in` seconds — 30 minutes. The clock restarts
 each time the signing moves a step forward, so it is 30 minutes of inactivity rather than 30
@@ -2457,9 +2349,17 @@ The digests are Base64 of the raw digest bytes, not hex. eeID derives the mode f
 a request that mixes files with digests is refused, because eeID either holds every document or
 none, and half of each is a container it cannot assemble.
 
-An already signed `.asice` is not a document to sign. Signing one as a file nests it inside a new container carrying a single signature — the new one — leaving the original a level down where no validator and no signature list will look, so it reads as though the new signature had replaced the earlier ones. To add a signature to a container, send it as `container`.   
-  
-eeID refuses it when it can see it: with `content` it recognises a signed ASiC-E and answers `400`. In **hash-only** ingest it cannot, because only digests arrive and nothing about a digest says "container".
+<aside class="warning">
+An already signed <code>.asice</code> is not a document to sign. Signing one as a file nests it
+inside a new container carrying a single signature — the new one — leaving the original a level
+down where no validator and no signature list will look, so it reads as though the new
+signature had replaced the earlier ones. To add a signature to a container, send it as
+<a href="#adding-a-signature-to-a-signed-container"><code>container</code></a>.
+<br><br>
+eeID refuses it when it can see it: with <code>content</code> it recognises a signed ASiC-E and
+answers <code>400</code>. In <strong>hash-only</strong> ingest it cannot, because only digests
+arrive and nothing about a digest says "container".
+</aside>
 
 A **filename is a filename, not a path**. Separators, `..` anywhere in the name (so
 `report..pdf` too), leading dots and control characters are refused, as is a name over 255
@@ -2550,7 +2450,7 @@ expiring.
 **Rounds on a container eeID produced are one signing.** eeID recognises its own container by
 hash — the latest one it built for your service — and adds the round to the signing that
 container belongs to: the response carries the *same* `signing_uuid`, and
-`[signatures](#asking)` on the status response lists every round with its signer, method and
+[`signatures`](#asking) on the status response lists every round with its signer, method and
 outcome. You can name the signing yourself by sending `signing_uuid` alongside `container`.
 
 A container eeID has never seen — signed elsewhere, or an earlier version than the latest —
@@ -2595,13 +2495,11 @@ leaving the signing pending until it expires.
 Then the signer picks a method — and a country, when the service offers more than one — and it
 runs:
 
-
-| Method        | What the signer does                                                                                                                                                                                                             |
-| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Smart-ID**  | Enters their identity code. Their phone is asked twice: once to confirm which Smart-ID account signs, then for PIN2 with the verification code the page displays. With a `document_number` in `signer` the first step is skipped |
-| **Mobile-ID** | Enters their phone number and identity code. Their phone is asked once, for PIN2 with the verification code the page displays                                                                                                    |
-| **ID card**   | Needs the [Web eID](https://web-eid.eu) extension and a card in a reader on the machine the page is open on. The card is read, then PIN2 is asked for once                                                                       |
-
+| Method | What the signer does |
+| ------ | -------------------- |
+| **Smart-ID** | Enters their identity code. Their phone is asked twice: once to confirm which Smart-ID account signs, then for PIN2 with the verification code the page displays. With a `document_number` in `signer` the first step is skipped |
+| **Mobile-ID** | Enters their phone number and identity code. Their phone is asked once, for PIN2 with the verification code the page displays |
+| **ID card** | Needs the [Web eID](https://web-eid.eu) extension and a card in a reader on the machine the page is open on. The card is read, then PIN2 is asked for once |
 
 The page says how many prompts to expect before the first one arrives. A mistyped identity code
 or phone number is not a failed signing: nothing has been asked of a device yet, so the signer
@@ -2640,19 +2538,17 @@ anything is sent to SK; for Smart-ID it checks the identity code for Estonia and
 If you gave a `postback_url`, eeID POSTs to it. The event is also sent as the `X-EEID-Event`
 header. Fields with no value are left out of the body.
 
-
-| Event               | Meaning                                                                                                                                                                                                                                                                                                                                                                                                           |
-| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `signer_signed`     | The signature arrived and the signer's device is released. The container does not exist yet                                                                                                                                                                                                                                                                                                                       |
-| `signing_completed` | The container exists and validated. Collect it                                                                                                                                                                                                                                                                                                                                                                    |
-| `signing_failed`    | The round ended without a signature. `state` is `CANCELED` when the signer pressed **Cancel** on eeID's page and `FAILED` for anything else; `error_code` says why — `SID_USER_REFUSED` for a signer who refused on their phone, `SIGNATURE_VALIDATION_ERROR` for a container that did not validate, `SIGNING_CERTIFICATE_REVOKED` for a signer whose signing certificate the OCSP check found revoked, and so on |
-
+| Event | Meaning |
+| ----- | ------- |
+| `signer_signed` | The signature arrived and the signer's device is released. The container does not exist yet |
+| `signing_completed` | The container exists and validated. Collect it |
+| `signing_failed` | The round ended without a signature. `state` is `CANCELED` when the signer pressed **Cancel** on eeID's page and `FAILED` for anything else; `error_code` says why — `SID_USER_REFUSED` for a signer who refused on their phone, `SIGNATURE_VALIDATION_ERROR` for a container that did not validate, `SIGNING_CERTIFICATE_REVOKED` for a signer whose signing certificate the OCSP check found revoked, and so on |
 
 Postbacks come from the hosted page. On the [headless path](#signing-without-the-hosted-page) a
 successful `sign` answers with the result itself and sends no `signer_signed` or
 `signing_completed`; a headless round that fails still sends `signing_failed`.
 
-`signing_failed` **is not always the last word.** A round that ended with `state` `FAILED` can be
+**`signing_failed` is not always the last word.** A round that ended with `state` `FAILED` can be
 tried again on the same link — a technical failure, a timeout, a container that did not validate,
 a signer who refused on their phone, and also a revoked certificate, which the signer can get past
 by choosing another method, since each method signs with its own certificate: nothing was signed,
@@ -2709,7 +2605,11 @@ Use the **raw** body, exactly as received. Reject a timestamp far from your own 
 timestamp is inside what is signed so that a delivery captured today cannot be replayed at you
 tomorrow.
 
-This differs from the [identification webhook](#eeid-identification), which signs the body alone with `X-HMAC-Signature`. Signing postbacks include the timestamp, so the two verifications are not interchangeable.
+<aside class="notice">
+This differs from the <a href="#eeid-identification">identification webhook</a>, which signs the
+body alone with <code>X-HMAC-Signature</code>. Signing postbacks include the timestamp, so the two
+verifications are not interchangeable.
+</aside>
 
 A delivery that does not answer 2xx within 10 seconds is retried with backoff, up to five times,
 so make handling idempotent. Retries stop when the signer's session expires — 30 minutes after
@@ -2862,7 +2762,12 @@ themselves.
 signer page on this path, so nobody else can say which method signed. It must be one the service
 is configured for — `smart-id`, `mobile-id` or `id-card`.
 
-Sign the `digest`, never the document. The signature commits to the `SignedInfo`, which itself commits to the document digests *and* to the signer's certificate. Hashing the document and signing that produces a signature which verifies against nothing, inside a container that looks perfectly plausible.
+<aside class="warning">
+Sign the <code>digest</code>, never the document. The signature commits to the
+<code>SignedInfo</code>, which itself commits to the document digests <em>and</em> to the signer's
+certificate. Hashing the document and signing that produces a signature which verifies against
+nothing, inside a container that looks perfectly plausible.
+</aside>
 
 Note that the signing certificate is a different certificate from the authentication one, for
 every method: only the signing certificate carries non-repudiation and the qualified policy, so
@@ -2903,10 +2808,10 @@ To finish it: copy every entry, drop those two manifests, and add your own bytes
 not cosmetic:
 
 - the `mimetype` entry must stay **first** and **stored** (uncompressed), with no ZIP64 extra
-field — otherwise libdigidocpp refuses the container while other validators still call it valid,
-which is a bug you will find only when someone cannot open your document;
+  field — otherwise libdigidocpp refuses the container while other validators still call it valid,
+  which is a bug you will find only when someone cannot open your document;
 - check each file's hash and size against the manifests before inserting it. Nothing else
-guarantees that the bytes you are adding are the bytes that were signed.
+  guarantees that the bytes you are adding are the bytes that were signed.
 
 Until it is finished the container cannot be opened: DigiDoc4 reports that it cannot find the
 document inside it. eeID's result page offers no download in hash-only mode either, so if the
@@ -3029,13 +2934,11 @@ open it in DigiDoc4 once before relying on your own version.
 
 Two different requests, from two different people, and `DELETE` asks which one you mean.
 
-
-| Call                                  | What it does                                                                                                           |
-| ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Call | What it does |
+| ---- | ------------ |
 | `DELETE /api/signing/sessions/{uuid}` | **Purge.** The source documents and the signed container go. Who signed, the file names and the validation result stay |
-| `…?signer_id_code=<code>`             | **Erase one person.** Their name and identity code go from the record                                                  |
-| `…?erase_signers=true`                | **Erase everybody** named on the document, and the file names                                                          |
-
+| `…?signer_id_code=<code>` | **Erase one person.** Their name and identity code go from the record |
+| `…?erase_signers=true` | **Erase everybody** named on the document, and the file names |
 
 None of them destroys the record that a signing happened: the uuid, the status, the timestamps,
 the method, the result and the document digests remain in every case. That record names nobody, and deleting it
@@ -3159,20 +3062,18 @@ it could not finish, because you are the one who has to answer the data subject.
 Two deadlines: the **content** of a signing goes after a day, and the **log** of it — who signed,
 what, when and with what result — after three years.
 
-
-| What                                                 | How long                                                   |
-| ---------------------------------------------------- | ---------------------------------------------------------- |
-| The documents you sent                               | Until the container exists, then purged immediately        |
-| …on a service permitted several signatures           | 1 day from the latest signature                            |
-| The signed container — full-file and hash-only alike | 1 day from the latest signature                            |
-| The names of the documents and the container         | 3 years from the latest signature, with the signer         |
-| The validation result                                | Kept; the signer and the file names in it go after 3 years |
-| The content of a signing that never got a signature  | 1 day from when it was created                             |
-| A signing nobody finished                            | `pending` for a day after it was created, then `expired`   |
-| The signer — name, identity code, certificate data   | 3 years from the latest signature, then erased             |
-| The record and the digests                           | Kept, naming nobody once the signers are erased            |
-| The signer's flow state                              | 30 minutes after its last step, in memory, never on disk   |
-
+| What | How long |
+| ---- | -------- |
+| The documents you sent | Until the container exists, then purged immediately |
+| …on a service permitted several signatures | 1 day from the latest signature |
+| The signed container — full-file and hash-only alike | 1 day from the latest signature |
+| The names of the documents and the container | 3 years from the latest signature, with the signer |
+| The validation result | Kept; the signer and the file names in it go after 3 years |
+| The content of a signing that never got a signature | 1 day from when it was created |
+| A signing nobody finished | `pending` for a day after it was created, then `expired` |
+| The signer — name, identity code, certificate data | 3 years from the latest signature, then erased |
+| The record and the digests | Kept, naming nobody once the signers are erased |
+| The signer's flow state | 30 minutes after its last step, in memory, never on disk |
 
 **The content** is the files: the documents and the signed container. The hash-only container
 goes too: eeID cannot read the documents in it, but it carries every signer's certificate.
@@ -3211,18 +3112,16 @@ systems.
 
 ## Errors
 
-
-| Status                     | Meaning                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `400 Bad Request`          | An unregistered `redirect_uri`, a `signing_method` sent on create, a method your service may not use, none of the service's methods being available yet, `documents` sent together with `container` or `signing_uuid`, more than 10 documents, a hash-only document without `sha256`, `sha512` or `byte_size`, a filename that is a path, a document over the limit, a signed container sent as a document, a container that cannot be read, a `postback_url` that is not a public address, a headless call out of order or without its `certificate`, `signing_method` or `signature_value`, a signature that does not verify, or a further signature asked for on a signing whose documents eeID no longer holds or that has been erased |
-| `401 Unauthorized`         | The client id or secret is wrong, or the service belongs to a different environment                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| `403 Forbidden`            | On create: the credentials are not a signing service's, or the service has no signing method, or `container` — or `signing_uuid` on a document already signed — was sent by a service not permitted [several signatures on one document](#setting-up-a-signing-service)                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| `404 Not Found`            | No such signing, or it belongs to another service — including any call other than create made with credentials that are not a signing service's. The two are one answer on purpose. Also a `signer_id_code` on `DELETE` that names nobody on the document, or a container asked for while there is none                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| `409 Conflict`             | Either the signing has no open session — it expired after 30 minutes without a step, so start a new round with its `signing_uuid` — or another signature is being added to this document right now, in which case try again shortly. The message says which                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| `422 Unprocessable Entity` | A document eeID will not accept — a file type that is not allowed, two documents with the same name, an empty file; `details` names it. A required parameter missing. Or, from `sign`, the signature was accepted but the container did not validate as a qualified signature, and the signing is recorded as failed                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| `429 Too Many Requests`    | Rate limited — see below. `Retry-After` gives the seconds to wait                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| `502 Bad Gateway`          | eeID could not reach a service it depends on. Retry later                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-
+| Status | Meaning |
+| ------ | ------- |
+| `400 Bad Request` | An unregistered `redirect_uri`, a `signing_method` sent on create, a method your service may not use, none of the service's methods being available yet, `documents` sent together with `container` or `signing_uuid`, more than 10 documents, a hash-only document without `sha256`, `sha512` or `byte_size`, a filename that is a path, a document over the limit, a signed container sent as a document, a container that cannot be read, a `postback_url` that is not a public address, a headless call out of order or without its `certificate`, `signing_method` or `signature_value`, a signature that does not verify, or a further signature asked for on a signing whose documents eeID no longer holds or that has been erased |
+| `401 Unauthorized` | The client id or secret is wrong, or the service belongs to a different environment |
+| `403 Forbidden` | On create: the credentials are not a signing service's, or the service has no signing method, or `container` — or `signing_uuid` on a document already signed — was sent by a service not permitted [several signatures on one document](#setting-up-a-signing-service) |
+| `404 Not Found` | No such signing, or it belongs to another service — including any call other than create made with credentials that are not a signing service's. The two are one answer on purpose. Also a `signer_id_code` on `DELETE` that names nobody on the document, or a container asked for while there is none |
+| `409 Conflict` | Either the signing has no open session — it expired after 30 minutes without a step, so start a new round with its `signing_uuid` — or another signature is being added to this document right now, in which case try again shortly. The message says which |
+| `422 Unprocessable Entity` | A document eeID will not accept — a file type that is not allowed, two documents with the same name, an empty file; `details` names it. A required parameter missing. Or, from `sign`, the signature was accepted but the container did not validate as a qualified signature, and the signing is recorded as failed |
+| `429 Too Many Requests` | Rate limited — see below. `Retry-After` gives the seconds to wait |
+| `502 Bad Gateway` | eeID could not reach a service it depends on. Retry later |
 
 A container that does not validate is never returned. It would look like a signed document and not
 be one, which is worse than returning nothing at all.
