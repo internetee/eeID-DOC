@@ -2266,16 +2266,19 @@ does this). The SDK handles it; listen only if your own layout needs to react</l
 it. <code>detail.step</code> is one of:
 
 <ul>
-<li><code>chooser</code> - the method chooser, also after the user cancels a method and goes back to it</li>
+<li><code>chooser</code> - the method chooser, also after the user cancels a method and goes back to it.
+Sent again when the user picks another country there</li>
 <li><code>method</code> - the user picked a method and sees its form</li>
 <li><code>in_progress</code> - the method is running, for example a Smart-ID verification code is shown</li>
 </ul></li>
 </ul>
 
-<p>Once a method is picked, <code>detail.method</code> carries its code (<code>id-card</code>, <code>smart-id</code>,
-  <code>smart-id-plus</code>, <code>mobile-id</code>, <code>webauthn</code>, <code>veriff</code>, …) and <code>detail.country</code> the country chosen
-  (<code>EE</code>, <code>LV</code>, …) when there is one. The event carries no personal data; that reaches you only
-  when you redeem the result. It is sent once per change, not on every repaint</p>
+<p><code>detail.country</code> is the country selected (<code>EE</code>, <code>LV</code>, …). Once a method is picked,
+  <code>detail.method</code> carries its code (<code>id-card</code>, <code>smart-id</code>, <code>smart-id-plus</code>, <code>mobile-id</code>,
+  <code>webauthn</code>, <code>veriff</code>, …). Document verification (<code>veriff</code>) and passkeys (<code>webauthn</code>) are not
+  tied to a country, so their steps have no <code>detail.country</code>. The event carries no personal
+  data; that reaches you only when you redeem the result. It is sent once per change, not on
+  every repaint</p>
 <div class="highlight"><pre class="highlight javascript tab-javascript"><code><span class="nx">widget</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="dl">"</span><span class="s2">eeid:step</span><span class="dl">"</span><span class="p">,</span> <span class="p">(</span><span class="nx">event</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="p">{</span>
   <span class="c1">// Show the help text next to the chooser only</span>
   <span class="nx">helpText</span><span class="p">.</span><span class="nx">hidden</span> <span class="o">=</span> <span class="nx">event</span><span class="p">.</span><span class="nx">detail</span><span class="p">.</span><span class="nx">step</span> <span class="o">!==</span> <span class="dl">"</span><span class="s2">chooser</span><span class="dl">"</span>
