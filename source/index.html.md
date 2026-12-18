@@ -1682,6 +1682,23 @@ Events, dispatched on the element with their data in `detail`:
 - `eeid:cancel` - the user cancelled
 - `eeid:expand` / `eeid:collapse` - a method asked for the whole viewport (identity verification
   does this). The SDK handles it; listen only if your own layout needs to react
+- `eeid:step` - the view inside the widget changed, so your page can adapt what it shows around
+  it. `detail.step` is one of:
+  - `chooser` - the method chooser, also after the user cancels a method and goes back to it
+  - `method` - the user picked a method and sees its form
+  - `in_progress` - the method is running, for example a Smart-ID verification code is shown
+
+  Once a method is picked, `detail.method` carries its code (`id-card`, `smart-id`,
+  `smart-id-plus`, `mobile-id`, `webauthn`, `veriff`, …) and `detail.country` the country chosen
+  (`EE`, `LV`, …) when there is one. The event carries no personal data; that reaches you only
+  when you redeem the result. It is sent once per change, not on every repaint
+
+```javascript
+widget.addEventListener("eeid:step", (event) => {
+  // Show the help text next to the chooser only
+  helpText.hidden = event.detail.step !== "chooser"
+})
+```
 
 <aside class="warning">
 On <code>eeid:success</code> you must remove or hide the iframe yourself. The widget hands over the
