@@ -2011,13 +2011,27 @@ a status code — the session was created successfully, the authentication itsel
 
 ## Rate limits
 
-The embedded API is rate limited per client and per source address. The limits are set well above
-normal traffic and exist to stop credential guessing: **failed** authentications are counted far
-more strictly than ordinary calls, and a successful call clears that count.
+The embedded API (`create` and `redeem` together) is rate limited:
+
+| Limit | Value |
+| ----- | ----- |
+| Requests per client ID | 1000 an hour |
+| Requests per IP address | 1000 an hour, counted separately |
+| Failed authentications per client ID and IP address | 10 in 15 minutes |
+
+The hourly window starts with the first request and resets an hour later. A successful call clears
+the failure count. Going over the failure limit locks that client ID and address out for the rest
+of the 15 minutes, even with the right secret.
+
+Create **one session per sign-in attempt**, when the user actually wants to sign in. Do not create
+sessions on every page load, in a polling loop, or ahead of time "just in case". A session that is
+never used still counts against the limit, and it expires after 10 minutes anyway.
 
 If you receive `429 Too Many Requests`, wait the number of seconds given in the `Retry-After`
-header before retrying. Repeated `401`s from a misconfigured secret are the usual way to reach it,
-so fix the credentials rather than retrying in a loop.
+header before retrying. Never retry immediately in a loop. Repeated `401`s from a misconfigured
+secret are another common way to reach the limit, so fix the credentials instead.
+
+If your service expects more than this, contact us before you go live so we can plan for it.
 
 ## Test environment
 
@@ -3146,9 +3160,13 @@ systems.
 A container that does not validate is never returned. It would look like a signed document and not
 be one, which is worse than returning nothing at all.
 
-**Rate limits.** 600 requests a minute per client ID, and separately per IP address. Ten failed
+**Rate limits.** 1000 requests an hour per client ID, and separately per IP address. Every call to
+this API counts, including status checks (`GET`). Rely on the [postback](#learning-the-outcome) to learn that a signing is
+finished, rather than polling. If you do check the status, do it when your page needs it (for
+example when the signer returns), not in a tight loop. Ten failed
 authentications within 15 minutes from one client ID and address lock that pair out for the rest
-of the window, so a wrong secret in a retry loop locks itself out quickly.
+of the window, so a wrong secret in a retry loop locks itself out quickly. On `429 Too Many
+Requests`, wait the `Retry-After` seconds before the next call.
 
 ## Billing
 
