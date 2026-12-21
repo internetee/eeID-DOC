@@ -2977,13 +2977,41 @@ toggle that does exactly this.</p>
 <p>Errors that happen <em>during</em> authentication reach your page as an <code>eeid:error</code> event rather than as
 a status code — the session was created successfully, the authentication itself failed.</p>
 <h2 id='rate-limits'>Rate limits</h2>
-<p>The embedded API is rate limited per client and per source address. The limits are set well above
-normal traffic and exist to stop credential guessing: <strong>failed</strong> authentications are counted far
-more strictly than ordinary calls, and a successful call clears that count.</p>
+<p>The embedded API (<code>create</code> and <code>redeem</code> together) is rate limited:</p>
+
+<table><thead>
+<tr>
+<th>Limit</th>
+<th>Value</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>Requests per client ID</td>
+<td>1000 an hour</td>
+</tr>
+<tr>
+<td>Requests per IP address</td>
+<td>1000 an hour, counted separately</td>
+</tr>
+<tr>
+<td>Failed authentications per client ID and IP address</td>
+<td>10 in 15 minutes</td>
+</tr>
+</tbody></table>
+
+<p>The hourly window starts with the first request and resets an hour later. A successful call clears
+the failure count. Going over the failure limit locks that client ID and address out for the rest
+of the 15 minutes, even with the right secret.</p>
+
+<p>Create <strong>one session per sign-in attempt</strong>, when the user actually wants to sign in. Do not create
+sessions on every page load, in a polling loop, or ahead of time &quot;just in case&quot;. A session that is
+never used still counts against the limit, and it expires after 10 minutes anyway.</p>
 
 <p>If you receive <code>429 Too Many Requests</code>, wait the number of seconds given in the <code>Retry-After</code>
-header before retrying. Repeated <code>401</code>s from a misconfigured secret are the usual way to reach it,
-so fix the credentials rather than retrying in a loop.</p>
+header before retrying. Never retry immediately in a loop. Repeated <code>401</code>s from a misconfigured
+secret are another common way to reach the limit, so fix the credentials instead.</p>
+
+<p>If your service expects more than this, contact us before you go live so we can plan for it.</p>
 <h2 id='test-environment'>Test environment</h2>
 <p>A service in the <code>Test</code> environment uses <code>https://test-auth.eeid.ee</code> for all three URLs — the
 session API, the widget script and the <code>base-url</code> attribute — and the matching token endpoint.
@@ -4285,9 +4313,13 @@ systems.</p>
 <p>A container that does not validate is never returned. It would look like a signed document and not
 be one, which is worse than returning nothing at all.</p>
 
-<p><strong>Rate limits.</strong> 600 requests a minute per client ID, and separately per IP address. Ten failed
+<p><strong>Rate limits.</strong> 1000 requests an hour per client ID, and separately per IP address. Every call to
+this API counts, including status checks (<code>GET</code>). Rely on the <a href="#learning-the-outcome">postback</a> to learn that a signing is
+finished, rather than polling. If you do check the status, do it when your page needs it (for
+example when the signer returns), not in a tight loop. Ten failed
 authentications within 15 minutes from one client ID and address lock that pair out for the rest
-of the window, so a wrong secret in a retry loop locks itself out quickly.</p>
+of the window, so a wrong secret in a retry loop locks itself out quickly. On <code>429 Too Many
+Requests</code>, wait the <code>Retry-After</code> seconds before the next call.</p>
 <h2 id='billing'>Billing</h2>
 <p>Each signature is charged once it is in a container that validated: a document with three
 signatures is three charges. The price is per method, set separately from authentication, and is
