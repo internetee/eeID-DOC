@@ -2348,6 +2348,7 @@ curl -X POST https://auth.eeid.ee/api/signing/sessions \
 | `signer` | no | Who is expected to sign: `id_code`, `country_code`, `name`, `document_number`. With a Smart-ID `document_number` the signer is not asked to identify themselves and their device is prompted once instead of twice; `country_code` preselects the country on the signing page. `id_code` does not fill in the form — the signer types their own. It is a hint, not a restriction — the record names whoever the signing certificate says signed |
 | `locale` | no | Which language the signing page opens in: `et`, `en` or `ru`. `ui_locales` is accepted as an alias, and of a comma-separated list the first entry is used, so an OIDC `ui_locales` string passes through unchanged. An unrecognised value is ignored rather than refused, and the signer can always switch language on the page. Adding `?lang=et` to `sign_url` does the same |
 | `redirect_uri` | no | Where the signer goes when they leave the result page. Must be one of the service's signing redirect URIs |
+| `auto_return` | no | `true` returns the signer to your `redirect_uri` automatically a few seconds after a **successful** signing, with a countdown on the result page, instead of waiting for them to press **Back to the service**. Default `false`. Requires `redirect_uri`. See [What the signer sees](#what-the-signer-sees) |
 | `postback_url` | no | Where eeID tells your server what happened. Must be an absolute `http(s)` URL whose host resolves to a public address; use `https` |
 
 `sign_url` and `session_token` are good for `expires_in` seconds — 30 minutes. The clock restarts
@@ -2540,9 +2541,17 @@ or phone number is not a failed signing: nothing has been asked of a device yet,
 is shown the error and the form again, and you are told nothing.
 
 It ends on a result page. After a signature it offers the signed container to download — except
-in hash-only ingest, where eeID has no finished container to offer — and **Continue**, which
-takes the signer to your `redirect_uri` if you gave one. After a round that failed technically
-it offers **Try signing again** first.
+in hash-only ingest, where eeID has no finished container to offer — and **Back to the service**,
+which takes the signer to your `redirect_uri` if you gave one. After a round that failed
+technically it offers **Try signing again** first.
+
+With `auto_return: true` a successful signing does not wait for the button: the result page says
+the signer is being returned, counts down a few seconds (3 on auth.eeid.ee) and then goes to your
+`redirect_uri` exactly as the button would. The button stays for a signer who does not want to
+wait, and the return works without JavaScript too. A failed or cancelled round never returns on
+its own — the signer needs **Try signing again** or the reason first. With full-file ingest the
+page leaves before most signers would download the container, so use `auto_return` when you
+[collect the signed document](#collecting-the-signed-document) yourself, which you should anyway.
 
 The signer may open `sign_url` on a different device from the one that started the flow — it is
 addressed by a token rather than a cookie precisely so a link can be handed over. A link whose
@@ -2605,9 +2614,10 @@ and both read `failed` on the signing. To tell them apart, read `signer_can_retr
 response: true only while the signer's link can still produce a signature. It is false for a
 cancellation, false once the session has expired, and false while a signing is still in flight.
 
-**Do not rely on the redirect to tell you anything.** It only fires if the signer chooses to come
-back, and they may have closed the tab — the signature is produced regardless — or opened the link
-on their phone while your session is on their laptop.
+**Do not rely on the redirect to tell you anything.** It only fires if the signer comes back
+(by pressing the button, or automatically with `auto_return`), and they may have closed the tab
+— the signature is produced regardless — or opened the link on their phone while your session
+is on their laptop.
 
 When they do come back, eeID adds `signing_uuid` and `status` to your `redirect_uri`, keeping any
 query it already had: `?signing_uuid=d51dfc24-…&status=completed`. That `status` is where the
@@ -3148,7 +3158,7 @@ systems.
 
 | Status | Meaning |
 | ------ | ------- |
-| `400 Bad Request` | An unregistered `redirect_uri`, a `signing_method` sent on create, a method your service may not use, none of the service's methods being available yet, `documents` sent together with `container` or `signing_uuid`, more than 10 documents, a hash-only document without `sha256`, `sha512` or `byte_size`, a filename that is a path, a document over the limit, a signed container sent as a document, a container that cannot be read, a `postback_url` that is not a public address, a headless call out of order or without its `certificate`, `signing_method` or `signature_value`, a signature that does not verify, or a further signature asked for on a signing whose documents eeID no longer holds or that has been erased |
+| `400 Bad Request` | An unregistered `redirect_uri`, a `signing_method` sent on create, a method your service may not use, none of the service's methods being available yet, `documents` sent together with `container` or `signing_uuid`, more than 10 documents, a hash-only document without `sha256`, `sha512` or `byte_size`, a filename that is a path, a document over the limit, a signed container sent as a document, a container that cannot be read, a `postback_url` that is not a public address, `auto_return` without `redirect_uri`, a headless call out of order or without its `certificate`, `signing_method` or `signature_value`, a signature that does not verify, or a further signature asked for on a signing whose documents eeID no longer holds or that has been erased |
 | `401 Unauthorized` | The client id or secret is wrong, or the service belongs to a different environment |
 | `403 Forbidden` | On create: the credentials are not a signing service's, or the service has no signing method, or `container` — or `signing_uuid` on a document already signed — was sent by a service not permitted [several signatures on one document](#setting-up-a-signing-service) |
 | `404 Not Found` | No such signing, or it belongs to another service — including any call other than create made with credentials that are not a signing service's. The two are one answer on purpose. Also a `signer_id_code` on `DELETE` that names nobody on the document, or a container asked for while there is none |
