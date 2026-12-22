@@ -3437,6 +3437,11 @@ signer&#39;s browser does.</p>
 <td>Where the signer goes when they leave the result page. Must be one of the service&#39;s signing redirect URIs</td>
 </tr>
 <tr>
+<td><code>auto_return</code></td>
+<td>no</td>
+<td><code>true</code> returns the signer to your <code>redirect_uri</code> automatically a few seconds after a <strong>successful</strong> signing, with a countdown on the result page, instead of waiting for them to press <strong>Back to the service</strong>. Default <code>false</code>. Requires <code>redirect_uri</code>. See <a href="#what-the-signer-sees">What the signer sees</a></td>
+</tr>
+<tr>
 <td><code>postback_url</code></td>
 <td>no</td>
 <td>Where eeID tells your server what happened. Must be an absolute <code>http(s)</code> URL whose host resolves to a public address; use <code>https</code></td>
@@ -3636,9 +3641,17 @@ or phone number is not a failed signing: nothing has been asked of a device yet,
 is shown the error and the form again, and you are told nothing.</p>
 
 <p>It ends on a result page. After a signature it offers the signed container to download — except
-in hash-only ingest, where eeID has no finished container to offer — and <strong>Continue</strong>, which
-takes the signer to your <code>redirect_uri</code> if you gave one. After a round that failed technically
-it offers <strong>Try signing again</strong> first.</p>
+in hash-only ingest, where eeID has no finished container to offer — and <strong>Back to the service</strong>,
+which takes the signer to your <code>redirect_uri</code> if you gave one. After a round that failed
+technically it offers <strong>Try signing again</strong> first.</p>
+
+<p>With <code>auto_return: true</code> a successful signing does not wait for the button: the result page says
+the signer is being returned, counts down a few seconds (3 on auth.eeid.ee) and then goes to your
+<code>redirect_uri</code> exactly as the button would. The button stays for a signer who does not want to
+wait, and the return works without JavaScript too. A failed or cancelled round never returns on
+its own — the signer needs <strong>Try signing again</strong> or the reason first. With full-file ingest the
+page leaves before most signers would download the container, so use <code>auto_return</code> when you
+<a href="#collecting-the-signed-document">collect the signed document</a> yourself, which you should anyway.</p>
 
 <p>The signer may open <code>sign_url</code> on a different device from the one that started the flow — it is
 addressed by a token rather than a cookie precisely so a link can be handed over. A link whose
@@ -3712,9 +3725,10 @@ and both read <code>failed</code> on the signing. To tell them apart, read <code
 response: true only while the signer&#39;s link can still produce a signature. It is false for a
 cancellation, false once the session has expired, and false while a signing is still in flight.</p>
 
-<p><strong>Do not rely on the redirect to tell you anything.</strong> It only fires if the signer chooses to come
-back, and they may have closed the tab — the signature is produced regardless — or opened the link
-on their phone while your session is on their laptop.</p>
+<p><strong>Do not rely on the redirect to tell you anything.</strong> It only fires if the signer comes back
+(by pressing the button, or automatically with <code>auto_return</code>), and they may have closed the tab
+— the signature is produced regardless — or opened the link on their phone while your session
+is on their laptop.</p>
 
 <p>When they do come back, eeID adds <code>signing_uuid</code> and <code>status</code> to your <code>redirect_uri</code>, keeping any
 query it already had: <code>?signing_uuid=d51dfc24-…&amp;status=completed</code>. That <code>status</code> is where the
@@ -4278,7 +4292,7 @@ systems.</p>
 </thead><tbody>
 <tr>
 <td><code>400 Bad Request</code></td>
-<td>An unregistered <code>redirect_uri</code>, a <code>signing_method</code> sent on create, a method your service may not use, none of the service&#39;s methods being available yet, <code>documents</code> sent together with <code>container</code> or <code>signing_uuid</code>, more than 10 documents, a hash-only document without <code>sha256</code>, <code>sha512</code> or <code>byte_size</code>, a filename that is a path, a document over the limit, a signed container sent as a document, a container that cannot be read, a <code>postback_url</code> that is not a public address, a headless call out of order or without its <code>certificate</code>, <code>signing_method</code> or <code>signature_value</code>, a signature that does not verify, or a further signature asked for on a signing whose documents eeID no longer holds or that has been erased</td>
+<td>An unregistered <code>redirect_uri</code>, a <code>signing_method</code> sent on create, a method your service may not use, none of the service&#39;s methods being available yet, <code>documents</code> sent together with <code>container</code> or <code>signing_uuid</code>, more than 10 documents, a hash-only document without <code>sha256</code>, <code>sha512</code> or <code>byte_size</code>, a filename that is a path, a document over the limit, a signed container sent as a document, a container that cannot be read, a <code>postback_url</code> that is not a public address, <code>auto_return</code> without <code>redirect_uri</code>, a headless call out of order or without its <code>certificate</code>, <code>signing_method</code> or <code>signature_value</code>, a signature that does not verify, or a further signature asked for on a signing whose documents eeID no longer holds or that has been erased</td>
 </tr>
 <tr>
 <td><code>401 Unauthorized</code></td>
